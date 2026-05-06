@@ -1,0 +1,2974 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Exam Prep — Algorithms (CSAS 2126)</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #1c1917;
+    background: #faf6f1;
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  .ui, button, input, nav, h2.ui, .tabs { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  pre, code, kbd { font-family: "SF Mono", "Menlo", Consolas, monospace; }
+
+  header.top {
+    background: linear-gradient(135deg, #312e81 0%, #1e1b4b 100%);
+    color: #fafaf9;
+    padding: 2.5rem 1.5rem;
+    border-bottom: 5px solid #fbbf24;
+  }
+  header.top .inner { max-width: 1100px; margin: 0 auto; }
+  header.top .kicker {
+    color: #fbbf24;
+    font-family: -apple-system, sans-serif;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  header.top h1 {
+    margin: 0;
+    font-size: 2.4rem;
+    line-height: 1.15;
+    font-weight: 700;
+  }
+  header.top .when {
+    margin-top: 0.5rem;
+    color: #c7d2fe;
+    font-size: 1rem;
+    font-style: italic;
+  }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+
+  /* Sticky tabs */
+  nav.tabs {
+    position: sticky;
+    top: 0;
+    background: #faf6f1;
+    z-index: 100;
+    padding: 1rem 0;
+    border-bottom: 1px solid #d6d3d1;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  nav.tabs button {
+    background: white;
+    border: 1px solid #d6d3d1;
+    padding: 0.55rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #44403c;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.15s;
+  }
+  nav.tabs button:hover { background: #fef3c7; }
+  nav.tabs button.active {
+    background: #312e81;
+    color: white;
+    border-color: #312e81;
+  }
+
+  section.panel { display: none; }
+  section.panel.active { display: block; }
+
+  /* Topic cards */
+  .topic-card {
+    background: white;
+    border: 1px solid #d6d3d1;
+    border-radius: 8px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .topic-card h2 {
+    margin: 0 0 0.3rem;
+    font-size: 1.6rem;
+    color: #312e81;
+  }
+  .topic-card .badges { margin-bottom: 0.6rem; }
+  .topic-card .badge {
+    display: inline-block;
+    background: #ede9fe;
+    color: #5b21b6;
+    font-family: -apple-system, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-right: 0.3rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .topic-card h3 {
+    font-family: -apple-system, sans-serif;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    color: #b45309;
+    margin: 1.4rem 0 0.5rem;
+    font-weight: 700;
+  }
+  .topic-card pre.code {
+    background: #fef9f3;
+    border: 1px solid #fde68a;
+    border-left: 4px solid #f59e0b;
+    border-radius: 4px;
+    padding: 0.8rem 1.1rem;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    overflow-x: auto;
+    color: #292524;
+    white-space: pre;
+    margin: 0.4rem 0 0.8rem;
+  }
+  .topic-card table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.4rem 0 0.8rem;
+    font-size: 0.93rem;
+  }
+  .topic-card table th, .topic-card table td {
+    text-align: left;
+    padding: 0.45rem 0.7rem;
+    border-bottom: 1px solid #e7e5e4;
+  }
+  .topic-card table thead tr { border-bottom: 2px solid #312e81; }
+  .topic-card table th { font-family: -apple-system, sans-serif; font-weight: 700; color: #312e81; }
+  .topic-card table td.bound { font-family: monospace; color: #047857; font-weight: 600; }
+
+  .topic-card .key-fact {
+    background: #fef3c7;
+    border-left: 4px solid #f59e0b;
+    padding: 0.7rem 1rem;
+    border-radius: 0 4px 4px 0;
+    margin: 0.7rem 0;
+    font-style: italic;
+    color: #78350f;
+  }
+  .topic-card .warning {
+    background: #fee2e2;
+    border-left: 4px solid #b91c1c;
+    padding: 0.7rem 1rem;
+    border-radius: 0 4px 4px 0;
+    margin: 0.7rem 0;
+    color: #7f1d1d;
+  }
+
+  /* Animation widgets */
+  .anim-card {
+    background: white;
+    border: 1px solid #d6d3d1;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .anim-card h3 {
+    margin: 0 0 0.5rem;
+    font-family: -apple-system, sans-serif;
+    color: #312e81;
+  }
+  .anim-card svg { display: block; max-width: 100%; height: auto; margin: 0.6rem auto; background: #fafaf9; border-radius: 6px; padding: 8px; }
+  .anim-controls {
+    text-align: center;
+    margin-top: 0.4rem;
+    font-family: -apple-system, sans-serif;
+    font-size: 0.8rem;
+    color: #57534e;
+    font-style: italic;
+  }
+
+  /* Exam mockup styling */
+  .exam {
+    background: white;
+    border: 2px solid #312e81;
+    border-radius: 8px;
+    padding: 2rem 2.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 12px rgba(49,46,129,0.1);
+  }
+  .exam-header {
+    border-bottom: 3px solid #312e81;
+    padding-bottom: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+  .exam-header h2 {
+    margin: 0;
+    color: #312e81;
+    font-size: 1.7rem;
+  }
+  .exam-header .meta {
+    color: #57534e;
+    font-style: italic;
+    margin-top: 0.3rem;
+    font-size: 0.92rem;
+  }
+  .exam .question {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    background: #faf6f1;
+    border-left: 4px solid #312e81;
+    border-radius: 0 4px 4px 0;
+  }
+  .exam .question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.5rem;
+  }
+  .exam .question-header h3 {
+    margin: 0;
+    font-family: -apple-system, sans-serif;
+    color: #312e81;
+    font-size: 1.15rem;
+  }
+  .exam .question-header .pts {
+    background: #fbbf24;
+    color: #1c1917;
+    font-family: -apple-system, sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 2px 10px;
+    border-radius: 12px;
+  }
+  .exam .subpart {
+    margin: 0.7rem 0;
+    padding-left: 1rem;
+    border-left: 2px solid #d6d3d1;
+  }
+  .exam .subpart-header {
+    font-family: -apple-system, sans-serif;
+    font-weight: 600;
+    color: #44403c;
+    font-size: 0.96rem;
+    margin-bottom: 0.3rem;
+  }
+  .exam .subpart-header .sub-pts {
+    color: #b45309;
+    font-weight: 700;
+    margin-left: 0.5rem;
+  }
+  .exam .answer {
+    display: none;
+    margin-top: 0.5rem;
+    padding: 0.7rem 1rem;
+    background: #ecfdf5;
+    border: 1px dashed #047857;
+    border-radius: 4px;
+    font-size: 0.95rem;
+  }
+  .exam .answer.shown { display: block; }
+  .exam .answer strong { color: #047857; }
+  .exam .rubric {
+    margin-top: 0.5rem;
+    padding: 0.5rem 0.8rem;
+    background: #fffbeb;
+    border-left: 3px solid #f59e0b;
+    border-radius: 0 4px 4px 0;
+    font-size: 0.86rem;
+    color: #78350f;
+    font-family: -apple-system, sans-serif;
+  }
+  button.toggle-answer {
+    font-family: -apple-system, sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    background: #312e81;
+    color: white;
+    border: 0;
+    padding: 5px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-top: 0.4rem;
+  }
+  button.toggle-answer:hover { background: #4338ca; }
+  button.toggle-all {
+    font-family: -apple-system, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    background: #fbbf24;
+    color: #1c1917;
+    border: 0;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  /* Real exam display */
+  .real-exam {
+    background: #1c1917;
+    color: #fafaf9;
+    border-radius: 8px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  .real-exam h3 { color: #fbbf24; margin: 0 0 0.5rem; }
+  .real-exam .grade { color: #fbbf24; font-weight: 700; }
+  .real-exam .question-row {
+    border-bottom: 1px solid #44403c;
+    padding: 0.7rem 0;
+  }
+  .real-exam .question-row:last-child { border-bottom: 0; }
+  .real-exam .qtitle { font-weight: 700; color: #fbbf24; }
+  .real-exam .qtopic { color: #d6d3d1; font-size: 0.92rem; margin-top: 0.2rem; }
+  .real-exam .qpts {
+    float: right;
+    font-family: monospace;
+    color: #a8a29e;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #d6d3d1;
+    color: #78716c;
+    font-size: 0.85rem;
+  }
+
+  /* CSS Animation classes for visualizations */
+  @keyframes pulse-grow {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+  @keyframes wave-expand {
+    0% { r: 25; opacity: 1; }
+    100% { r: 80; opacity: 0; }
+  }
+
+  .alg-key {
+    background: #ecfeff;
+    border: 1px solid #06b6d4;
+    border-radius: 6px;
+    padding: 0.7rem 1rem;
+    margin: 0.6rem 0;
+  }
+  .alg-key h4 {
+    margin: 0 0 0.3rem;
+    color: #0e7490;
+    font-family: -apple-system, sans-serif;
+    font-size: 0.95rem;
+  }
+
+  .scroll-warn {
+    background: #fee2e2;
+    border-left: 4px solid #b91c1c;
+    padding: 0.6rem 1rem;
+    margin: 0.5rem 0;
+    border-radius: 0 4px 4px 0;
+    font-size: 0.95rem;
+    color: #7f1d1d;
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="inner">
+    <p class="kicker">Final exam preparation — algorithms — CSAS 2126</p>
+    <h1>Final Exam Cram Pack</h1>
+    <p class="when">Built specifically for the format your professor uses on his exams (Q1.1, Q1.2 sub-part style + per-criterion grading).</p>
+  </div>
+</header>
+
+<main>
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="topics">Topics + Diagrams</button>
+    <button class="tab-btn" data-tab="grading">How Prof Grades</button>
+    <button class="tab-btn" data-tab="mock1">Mock Exam 1</button>
+    <button class="tab-btn" data-tab="mock2">Mock Exam 2</button>
+    <button class="tab-btn" data-tab="mock3">Mock Exam 3</button>
+    <button class="tab-btn" data-tab="mock4">Mock Exam 4</button>
+  </nav>
+
+  <!-- ====================== TOPICS TAB ====================== -->
+  <section class="panel active" id="panel-topics">
+
+    <p style="margin:0 0 1.5rem;color:#57534e;font-style:italic">Each card has the concept, pseudocode/code patterns, complexity, and the kind of question your professor likes to ask. Topics ordered by exam frequency based on Exam 1 + Redo.</p>
+
+    <!-- ADTs and Contracts -->
+    <div class="topic-card">
+      <h2>1. ADTs, Contracts, Laws, and Representations</h2>
+      <div class="badges"><span class="badge">most-asked</span><span class="badge">Q1, Q2, Q3 in both exams</span></div>
+
+      <p>An <b>ADT</b> (abstract data type) is a behavioural specification: a list of operations, their input/output types, and laws describing how they interact. A <b>representation</b> is a concrete data structure that implements the ADT. The <b>representation invariant</b> is the property the data structure maintains so the laws hold.</p>
+
+      <h3>What the Professor Asks</h3>
+      <ul>
+        <li><b>Most specific return contract:</b> for each method, what is the tightest type the method might return? (e.g., <code>OrC(int?, NoneC)</code> if it might return None)</li>
+        <li><b>Find and fix a bad return contract:</b> circle the wrong one, write the correct one</li>
+        <li><b>Write 2 laws:</b> equations that describe operation behavior, e.g., <code>stack.push(x).pop() ⇒ x</code></li>
+        <li><b>Describe a representation, state the invariant:</b> draw a picture, say what stays true</li>
+        <li><b>Show by unambiguous sketch:</b> draw the data structure clearly enough that a reader can simulate operations</li>
+        <li><b>Why is X not enough?</b> Justify why a simpler structure can't meet the contract — usually requires a counterexample sequence</li>
+      </ul>
+
+      <h3>Stack ADT</h3>
+      <pre class="code">interface STACK[T]:
+  def empty?(self) -> bool?
+  def push(self, x: T) -> NoneC
+  def pop(self) -> T          # error if empty
+  def top(self) -> T           # error if empty</pre>
+
+      <h3>Stack Laws (canonical)</h3>
+      <pre class="code">{} new_stack().empty?() ⇒ True {}
+{} s.push(x).empty?() ⇒ False {}
+{} s.push(x).top() ⇒ x {}
+{} s.push(x).pop() ⇒ s {}      # leaves stack as it was</pre>
+
+      <h3>Queue ADT</h3>
+      <pre class="code">interface QUEUE[T]:
+  def empty?(self) -> bool?
+  def enqueue(self, x: T) -> NoneC
+  def dequeue(self) -> T       # error if empty
+  def front(self) -> T          # error if empty</pre>
+
+      <h3>Dictionary ADT</h3>
+      <pre class="code">interface DICT[K, V]:
+  def get(self, k: K) -> OrC(V, NoneC)   # None if absent
+  def put(self, k: K, v: V) -> NoneC
+  def del(self, k: K) -> NoneC
+  def len(self) -> nat?</pre>
+
+      <div class="key-fact">A <b>contract</b> tells you the input/output types. A <b>law</b> tells you what operations DO. The <b>representation invariant</b> is what the implementer maintains so the laws hold. Don't confuse them.</div>
+
+      <h3>Common Exam Trap</h3>
+      <p>"Searchable stack" or "dict-of-queues" or "dict-backed-queue" — these ask you to compose two ADTs. The exam checks whether you can:</p>
+      <ol>
+        <li>Write the correct return contract (e.g., is it <code>NoneC</code>, <code>bool?</code>, <code>OrC(T, NoneC)</code>?)</li>
+        <li>Describe a clever representation that gets <b>O(1)</b> on a key op (often by maintaining two parallel structures)</li>
+        <li>State an invariant that ties them together (e.g., "every key in dict appears exactly once in the linked list")</li>
+      </ol>
+    
+      
+<h3>Visual: ADT vs Representation vs Invariant</h3>
+<svg viewBox="0 0 540 200" xmlns="http://www.w3.org/2000/svg" style="background:#fafaf9;border-radius:6px;padding:8px">
+  <rect x="20" y="30" width="150" height="80" fill="#ede9fe" stroke="#312e81" stroke-width="2.5" rx="6"/>
+  <text x="95" y="20" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="11" fill="#5b21b6">WHAT</text>
+  <text x="95" y="55" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#312e81">ADT (logical)</text>
+  <text x="95" y="78" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11">push, pop, top, empty?</text>
+  <text x="95" y="98" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#57534e" font-style="italic">behavior contract</text>
+  <rect x="195" y="30" width="150" height="80" fill="#fef3c7" stroke="#b45309" stroke-width="2.5" rx="6"/>
+  <text x="270" y="20" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="11" fill="#92400e">HOW</text>
+  <text x="270" y="55" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#b45309">Representation</text>
+  <text x="270" y="78" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11">linked list / array / etc.</text>
+  <text x="270" y="98" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#57534e" font-style="italic">concrete data structure</text>
+  <rect x="370" y="30" width="150" height="80" fill="#d1fae5" stroke="#047857" stroke-width="2.5" rx="6"/>
+  <text x="445" y="20" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="11" fill="#065f46">WHY-CORRECT</text>
+  <text x="445" y="55" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#047857">Invariant</text>
+  <text x="445" y="78" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11">"top points to head"</text>
+  <text x="445" y="98" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#57534e" font-style="italic">always-true property</text>
+  <line x1="170" y1="70" x2="195" y2="70" stroke="#312e81" stroke-width="2"/>
+  <line x1="345" y1="70" x2="370" y2="70" stroke="#312e81" stroke-width="2"/>
+  <text x="270" y="140" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#312e81">Laws connect ADT operations.</text>
+  <text x="270" y="160" text-anchor="middle" font-family="Georgia" font-size="13">stack.push(x).pop() ⇒ x</text>
+  <text x="270" y="184" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#b91c1c" font-weight="700">"push 5 then pop returns 5" is NOT a law — it is an example.</text>
+</svg>
+    
+      <h3>Lecture-style breakdown — what every ADT question contains</h3>
+<p>An ADT specification has <b>four</b> parts. The professor will probe any of them.</p>
+<ol>
+<li><b>Operations</b> (the methods) — <code>push, pop, top, empty?</code></li>
+<li><b>Contracts</b> (return types) — <code>push: T → NoneC</code>, <code>top: () → T</code></li>
+<li><b>Laws</b> (Hoare-style equations) — <code>{} stack.push(x).pop() ⇒ x {}</code></li>
+<li><b>Pre-conditions</b> (when calls are valid) — <code>top requires non-empty</code></li>
+</ol>
+
+<h3>Visual: Hoare triple anatomy</h3>
+<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" style="background:#fafaf9;border-radius:6px;padding:8px">
+  <rect x="40" y="50" width="120" height="50" fill="#fee2e2" stroke="#b91c1c" stroke-width="2.5" rx="6"/>
+  <text x="100" y="72" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#b91c1c">Pre-condition</text>
+  <text x="100" y="90" text-anchor="middle" font-family="Georgia" font-size="11">{ s.empty?() = false }</text>
+  <text x="100" y="120" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#57534e" font-style="italic">Must be true BEFORE the call</text>
+  <line x1="160" y1="75" x2="200" y2="75" stroke="#1c1917" stroke-width="2"/>
+  <rect x="200" y="50" width="160" height="50" fill="#fef3c7" stroke="#b45309" stroke-width="2.5" rx="6"/>
+  <text x="280" y="72" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#b45309">Operation</text>
+  <text x="280" y="90" text-anchor="middle" font-family="Georgia" font-size="13">s.pop() ⇒ x</text>
+  <text x="280" y="120" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#57534e" font-style="italic">The method call + return value</text>
+  <line x1="360" y1="75" x2="400" y2="75" stroke="#1c1917" stroke-width="2"/>
+  <rect x="400" y="50" width="180" height="50" fill="#d1fae5" stroke="#047857" stroke-width="2.5" rx="6"/>
+  <text x="490" y="72" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#047857">Post-condition</text>
+  <text x="490" y="90" text-anchor="middle" font-family="Georgia" font-size="11">{ x = old top, s shrunk }</text>
+  <text x="490" y="120" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#57534e" font-style="italic">True AFTER the call</text>
+  <text x="300" y="160" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" fill="#312e81" font-weight="700">Format: { Pre } operation ⇒ result { Post }</text>
+</svg>
+
+<h3>Three classic ADTs side by side</h3>
+<svg viewBox="0 0 620 290" xmlns="http://www.w3.org/2000/svg" style="background:#fafaf9;border-radius:6px;padding:8px">
+  <rect x="20" y="20" width="180" height="260" fill="#ede9fe" stroke="#312e81" stroke-width="2" rx="6"/>
+  <text x="110" y="45" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="14" fill="#312e81">STACK (LIFO)</text>
+  <text x="35" y="75" font-family="-apple-system,sans-serif" font-weight="700" font-size="11">Operations:</text>
+  <text x="35" y="92" font-family="monospace" font-size="11">push, pop, top, empty?</text>
+  <text x="35" y="120" font-family="-apple-system,sans-serif" font-weight="700" font-size="11">Laws:</text>
+  <text x="35" y="138" font-family="monospace" font-size="10">empty.empty?() = T</text>
+  <text x="35" y="153" font-family="monospace" font-size="10">s.push(x).top() = x</text>
+  <text x="35" y="168" font-family="monospace" font-size="10">s.push(x).pop() = s</text>
+  <text x="35" y="195" font-family="-apple-system,sans-serif" font-weight="700" font-size="11">Use case:</text>
+  <text x="35" y="212" font-family="-apple-system,sans-serif" font-size="11">function calls,</text>
+  <text x="35" y="226" font-family="-apple-system,sans-serif" font-size="11">undo, DFS</text>
+  <text x="35" y="252" font-family="-apple-system,sans-serif" font-weight="700" font-size="11">Reps:</text>
+  <text x="35" y="269" font-family="-apple-system,sans-serif" font-size="11">linked list, array</text>
+
+  <rect x="220" y="20" width="180" height="260" fill="#fef3c7" stroke="#b45309" stroke-width="2" rx="6"/>
+  <text x="310" y="45" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="14" fill="#b45309">QUEUE (FIFO)</text>
+  <text x="235" y="75" font-family="-apple-system,sans-serif" font-weight="700" font-size="11">Operations:</text>
+  <text x="235" y="92" font-family="monospace" font-size="11">enqueue, dequeue,</text>
+  <text x="235" y="106" font-family="monospace" font-size="11">front, empty?</text>
+  <text x="235" y="130" font-family="-apple-system,sans-serif" font-weight="700" font-size="11">Laws:</text>
+  <text x="235" y="147" font-family="monospace" font-size="10">empty.empty?() = T</text>
+  <text x="235" y="161" font-family="monospace" font-size="10">empty.enqueue(x).front()</text>
+  <text x="245" y="174" font-family="monospace" font-size="10">= x</text>
+  <text x="235" y="195" font-family="-apple-system,sans-serif" font-weight="700" font-size="11">Use case:</text>
+  <text x="235" y="212" font-family="-apple-system,sans-serif" font-size="11">BFS, scheduling,</text>
+  <text x="235" y="226" font-family="-apple-system,sans-serif" font-size="11">printer jobs</text>
+  <text x="235" y="252" font-family="-apple-system,sans-serif" font-weight="700" font-size="11">Reps:</text>
+  <text x="235" y="269" font-family="-apple-system,sans-serif" font-size="11">2 stacks, ring buffer</text>
+
+  <rect x="420" y="20" width="180" height="260" fill="#d1fae5" stroke="#047857" stroke-width="2" rx="6"/>
+  <text x="510" y="45" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="14" fill="#047857">DICT (key→val)</text>
+  <text x="435" y="75" font-family="-apple-system,sans-serif" font-weight="700" font-size="11">Operations:</text>
+  <text x="435" y="92" font-family="monospace" font-size="11">get, put, del, len</text>
+  <text x="435" y="120" font-family="-apple-system,sans-serif" font-weight="700" font-size="11">Laws:</text>
+  <text x="435" y="138" font-family="monospace" font-size="10">empty.get(k) = None</text>
+  <text x="435" y="153" font-family="monospace" font-size="10">d.put(k,v).get(k) = v</text>
+  <text x="435" y="168" font-family="monospace" font-size="10">d.put(k,v).put(k,w)</text>
+  <text x="445" y="181" font-family="monospace" font-size="10">.get(k) = w</text>
+  <text x="435" y="206" font-family="-apple-system,sans-serif" font-weight="700" font-size="11">Use case:</text>
+  <text x="435" y="222" font-family="-apple-system,sans-serif" font-size="11">caches, indexes,</text>
+  <text x="435" y="236" font-family="-apple-system,sans-serif" font-size="11">memoization</text>
+  <text x="435" y="262" font-family="-apple-system,sans-serif" font-weight="700" font-size="11">Reps:</text>
+  <text x="435" y="279" font-family="-apple-system,sans-serif" font-size="11">hash, BST, assoc list</text>
+</svg>
+
+<h3>"Searchable stack" — the canonical exam pattern</h3>
+<p>The professor loves composite ADTs. The recipe: take a stack, add a fast-search operation. The TRICK is keeping <b>two parallel data structures</b> that an invariant binds together.</p>
+<svg viewBox="0 0 620 230" xmlns="http://www.w3.org/2000/svg" style="background:#fafaf9;border-radius:6px;padding:8px">
+  <text x="80" y="25" font-family="-apple-system,sans-serif" font-weight="700" font-size="12" fill="#312e81">Linked list (for stack ops):</text>
+  <rect x="20" y="40" width="40" height="40" fill="#fef3c7" stroke="#1c1917"/>
+  <text x="40" y="64" text-anchor="middle" font-family="Georgia" font-weight="bold">5</text>
+  <line x1="60" y1="60" x2="85" y2="60" stroke="#1c1917" stroke-width="2"/>
+  <rect x="85" y="40" width="40" height="40" fill="#fef3c7" stroke="#1c1917"/>
+  <text x="105" y="64" text-anchor="middle" font-family="Georgia" font-weight="bold">3</text>
+  <line x1="125" y1="60" x2="150" y2="60" stroke="#1c1917" stroke-width="2"/>
+  <rect x="150" y="40" width="40" height="40" fill="#fef3c7" stroke="#1c1917"/>
+  <text x="170" y="64" text-anchor="middle" font-family="Georgia" font-weight="bold">5</text>
+  <line x1="190" y1="60" x2="215" y2="60" stroke="#1c1917" stroke-width="2"/>
+  <rect x="215" y="40" width="40" height="40" fill="#fef3c7" stroke="#1c1917"/>
+  <text x="235" y="64" text-anchor="middle" font-family="Georgia" font-weight="bold">7</text>
+  <text x="280" y="64" font-family="-apple-system,sans-serif" font-size="11" fill="#57534e">→ NIL</text>
+  
+  <text x="380" y="25" font-family="-apple-system,sans-serif" font-weight="700" font-size="12" fill="#312e81">Counts dict (for contains?):</text>
+  <rect x="380" y="40" width="160" height="80" fill="#d1fae5" stroke="#047857"/>
+  <text x="460" y="60" text-anchor="middle" font-family="monospace" font-size="13">5 → 2</text>
+  <text x="460" y="80" text-anchor="middle" font-family="monospace" font-size="13">3 → 1</text>
+  <text x="460" y="100" text-anchor="middle" font-family="monospace" font-size="13">7 → 1</text>
+
+  <line x1="320" y1="60" x2="375" y2="60" stroke="#312e81" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="350" y="55" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#312e81">linked by invariant</text>
+
+  <text x="40" y="160" font-family="-apple-system,sans-serif" font-weight="700" font-size="12" fill="#b91c1c">Invariant:</text>
+  <text x="40" y="180" font-family="-apple-system,sans-serif" font-size="11">For every key k, counts[k] equals the number of times k appears in the linked list.</text>
+  <text x="40" y="200" font-family="-apple-system,sans-serif" font-size="11">contains(k) returns counts.get(k) is not None and counts[k] &gt; 0 — <tspan font-weight="700" fill="#047857">O(1).</tspan></text>
+  <text x="40" y="220" font-family="-apple-system,sans-serif" font-size="11" fill="#b91c1c">Why a Set won\'t work: a Set tracks presence, not multiplicity. Push 5 twice, pop once → Set still says yes incorrectly.</text>
+</svg>
+    </div>
+
+    <!-- Lists -->
+    <div class="topic-card">
+      <h2>2. Lists — Singly &amp; Doubly Linked</h2>
+      <div class="badges"><span class="badge">building block</span></div>
+
+      <h3>Singly-Linked List Node</h3>
+      <pre class="code">struct Node[T]:
+  data: T
+  next: OrC(Node?[T], NoneC)</pre>
+
+      <h3>Doubly-Linked List Node</h3>
+      <pre class="code">struct DNode[T]:
+  data: T
+  next: OrC(DNode?[T], NoneC)
+  prev: OrC(DNode?[T], NoneC)</pre>
+
+      <h3>Operation Costs</h3>
+      <table>
+        <thead><tr><th>Op</th><th>Singly</th><th>Doubly</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>access by index</td><td class="bound">O(n)</td><td class="bound">O(n)</td><td>no random access</td></tr>
+          <tr><td>insert at head</td><td class="bound">O(1)</td><td class="bound">O(1)</td><td></td></tr>
+          <tr><td>insert at tail (with tail ptr)</td><td class="bound">O(1)</td><td class="bound">O(1)</td><td></td></tr>
+          <tr><td>delete given pointer to node</td><td class="bound">O(n)</td><td class="bound">O(1)</td><td>singly needs prev pointer found by walk</td></tr>
+          <tr><td>find by value</td><td class="bound">O(n)</td><td class="bound">O(n)</td><td></td></tr>
+        </tbody>
+      </table>
+
+      <div class="key-fact">When the prof asks "explain the obstruction" for an operation, the answer is usually: <b>singly-linked lists need to walk to find the predecessor</b>; doubly-linked lists fix this with a prev pointer at the cost of more storage.</div>
+
+      <h3>Common Trap: Why Doesn't Operation X Work in O(1)?</h3>
+      <p>If asked to defend why a stack-with-search ADT can't get O(1) on all three operations using just a singly-linked list: there's a fundamental mismatch — push/pop want LIFO order, but search wants by-key access. You'd need <b>two parallel structures</b> (e.g., list + dict) and an invariant tying them.</p>
+    
+      
+<h3>Visual: Singly vs Doubly Linked Node</h3>
+<svg viewBox="0 0 560 180" xmlns="http://www.w3.org/2000/svg" style="background:#fafaf9;border-radius:6px;padding:8px">
+  <text x="140" y="20" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#312e81">SINGLY LINKED</text>
+  <rect x="40" y="40" width="100" height="60" fill="#fef3c7" stroke="#1c1917" stroke-width="2"/>
+  <line x1="40" y1="70" x2="140" y2="70" stroke="#1c1917"/>
+  <text x="90" y="60" text-anchor="middle" font-family="Georgia" font-weight="bold">data</text>
+  <text x="90" y="90" text-anchor="middle" font-family="Georgia" font-size="13">next →</text>
+  <line x1="140" y1="85" x2="180" y2="85" stroke="#1c1917" stroke-width="2"/>
+  <rect x="180" y="40" width="100" height="60" fill="#fef3c7" stroke="#1c1917" stroke-width="2"/>
+  <text x="230" y="60" text-anchor="middle" font-family="Georgia" font-weight="bold">data</text>
+  <text x="230" y="90" text-anchor="middle" font-family="Georgia" font-size="13">next → NIL</text>
+  <text x="160" y="125" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#b91c1c">⚠ no back-pointer; deleting node v requires walking to find prev (O(n))</text>
+  <text x="420" y="20" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#312e81">DOUBLY LINKED</text>
+  <rect x="320" y="40" width="100" height="60" fill="#d1fae5" stroke="#1c1917" stroke-width="2"/>
+  <text x="370" y="60" text-anchor="middle" font-family="Georgia" font-weight="bold">data</text>
+  <text x="335" y="80" font-family="Georgia" font-size="11">prev ←</text>
+  <text x="380" y="92" font-family="Georgia" font-size="11">→ next</text>
+  <line x1="420" y1="85" x2="460" y2="85" stroke="#1c1917" stroke-width="2"/>
+  <line x1="460" y1="60" x2="420" y2="60" stroke="#1c1917" stroke-width="2"/>
+  <rect x="460" y="40" width="100" height="60" fill="#d1fae5" stroke="#1c1917" stroke-width="2"/>
+  <text x="510" y="60" text-anchor="middle" font-family="Georgia" font-weight="bold">data</text>
+  <text x="510" y="92" text-anchor="middle" font-family="Georgia" font-size="11">prev ← →NIL</text>
+  <text x="440" y="125" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#047857">✓ delete in O(1) given a node pointer</text>
+  <text x="280" y="160" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" fill="#312e81">"Explain the obstruction" answer: singly-linked needs a walk to find prev; doubly fixes it with back-pointer.</text>
+</svg>
+    
+      <h3>Lecture-style breakdown — list operations and their costs</h3>
+
+<h3>Visual: list operations animated</h3>
+<svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" style="background:#fafaf9;border-radius:6px;padding:8px">
+  <text x="20" y="25" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#312e81">Initial: head → A → B → C → NIL</text>
+  <rect x="20" y="40" width="80" height="40" fill="#fef3c7" stroke="#1c1917"/>
+  <text x="60" y="64" text-anchor="middle" font-family="Georgia" font-weight="bold">A</text>
+  <line x1="100" y1="60" x2="125" y2="60" stroke="#1c1917" stroke-width="2"/>
+  <rect x="125" y="40" width="80" height="40" fill="#fef3c7" stroke="#1c1917"/>
+  <text x="165" y="64" text-anchor="middle" font-family="Georgia" font-weight="bold">B</text>
+  <line x1="205" y1="60" x2="230" y2="60" stroke="#1c1917" stroke-width="2"/>
+  <rect x="230" y="40" width="80" height="40" fill="#fef3c7" stroke="#1c1917"/>
+  <text x="270" y="64" text-anchor="middle" font-family="Georgia" font-weight="bold">C</text>
+  <line x1="310" y1="60" x2="335" y2="60" stroke="#1c1917" stroke-width="2"/>
+  <text x="345" y="64" font-family="-apple-system,sans-serif" font-size="11" fill="#57534e">NIL</text>
+
+  <text x="20" y="115" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#047857">After insert "X" at head:</text>
+  <rect x="20" y="130" width="80" height="40" fill="#d1fae5" stroke="#047857" stroke-width="2.5"/>
+  <text x="60" y="154" text-anchor="middle" font-family="Georgia" font-weight="bold" fill="#047857">X</text>
+  <line x1="100" y1="150" x2="125" y2="150" stroke="#047857" stroke-width="2"/>
+  <rect x="125" y="130" width="80" height="40" fill="#fef3c7" stroke="#1c1917"/>
+  <text x="165" y="154" text-anchor="middle" font-family="Georgia" font-weight="bold">A</text>
+  <line x1="205" y1="150" x2="230" y2="150" stroke="#1c1917" stroke-width="2"/>
+  <rect x="230" y="130" width="80" height="40" fill="#fef3c7" stroke="#1c1917"/>
+  <text x="270" y="154" text-anchor="middle" font-family="Georgia" font-weight="bold">B</text>
+  <line x1="310" y1="150" x2="335" y2="150" stroke="#1c1917" stroke-width="2"/>
+  <text x="345" y="154" font-family="-apple-system,sans-serif" font-size="11" fill="#57534e">→...</text>
+  <text x="430" y="154" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#047857">O(1) — just rewire head</text>
+
+  <text x="20" y="205" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#b91c1c">After delete "B" (singly linked):</text>
+  <rect x="20" y="220" width="80" height="40" fill="#fef3c7" stroke="#1c1917"/>
+  <text x="60" y="244" text-anchor="middle" font-family="Georgia" font-weight="bold">A</text>
+  <path d="M 100 240 Q 165 270 230 240" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrL2)"/>
+  <defs><marker id="arrL2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b91c1c"/></marker></defs>
+  <rect x="125" y="220" width="80" height="40" fill="#fee2e2" stroke="#b91c1c" stroke-dasharray="4,3"/>
+  <text x="165" y="244" text-anchor="middle" font-family="Georgia" font-weight="bold" fill="#b91c1c" text-decoration="line-through">B</text>
+  <rect x="230" y="220" width="80" height="40" fill="#fef3c7" stroke="#1c1917"/>
+  <text x="270" y="244" text-anchor="middle" font-family="Georgia" font-weight="bold">C</text>
+  <text x="430" y="234" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#b91c1c">O(n) — must walk from head</text>
+  <text x="430" y="250" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#b91c1c">to find "prev" (= A here)</text>
+</svg>
+
+<h3>Sentinel-node trick (eliminates edge-case checks)</h3>
+<p>Add a <b>dummy "sentinel" node</b> at the head. Now there's always at least one node. Insert/delete code never has to special-case "is head NIL?".</p>
+<svg viewBox="0 0 540 130" xmlns="http://www.w3.org/2000/svg" style="background:#fafaf9;border-radius:6px;padding:8px">
+  <rect x="20" y="40" width="80" height="40" fill="#a8a29e" stroke="#1c1917"/>
+  <text x="60" y="64" text-anchor="middle" font-family="Georgia" font-weight="bold" fill="#fff">SENTINEL</text>
+  <line x1="100" y1="60" x2="125" y2="60" stroke="#1c1917" stroke-width="2"/>
+  <rect x="125" y="40" width="80" height="40" fill="#fef3c7" stroke="#1c1917"/>
+  <text x="165" y="64" text-anchor="middle" font-family="Georgia" font-weight="bold">A</text>
+  <line x1="205" y1="60" x2="230" y2="60" stroke="#1c1917" stroke-width="2"/>
+  <rect x="230" y="40" width="80" height="40" fill="#fef3c7" stroke="#1c1917"/>
+  <text x="270" y="64" text-anchor="middle" font-family="Georgia" font-weight="bold">B</text>
+  <text x="20" y="105" font-family="-apple-system,sans-serif" font-size="11" fill="#312e81" font-weight="700">"Empty" list now has only the sentinel — no NIL head case in code.</text>
+</svg>
+
+<h3>Operation costs by list type</h3>
+<table>
+  <thead><tr><th>Operation</th><th>Singly</th><th>Doubly</th><th>Singly w/ tail ptr</th><th>Doubly w/ tail ptr</th></tr></thead>
+  <tbody>
+    <tr><td>Insert head</td><td class="bound">O(1)</td><td class="bound">O(1)</td><td class="bound">O(1)</td><td class="bound">O(1)</td></tr>
+    <tr><td>Insert tail</td><td class="bound">O(n)</td><td class="bound">O(n)</td><td class="bound">O(1)</td><td class="bound">O(1)</td></tr>
+    <tr><td>Delete head</td><td class="bound">O(1)</td><td class="bound">O(1)</td><td class="bound">O(1)</td><td class="bound">O(1)</td></tr>
+    <tr><td>Delete tail</td><td class="bound">O(n)</td><td class="bound">O(n)</td><td class="bound">O(n)</td><td class="bound">O(1)</td></tr>
+    <tr><td>Delete given node ptr</td><td class="bound">O(n)</td><td class="bound">O(1)</td><td class="bound">O(n)</td><td class="bound">O(1)</td></tr>
+    <tr><td>Find by value</td><td class="bound">O(n)</td><td class="bound">O(n)</td><td class="bound">O(n)</td><td class="bound">O(n)</td></tr>
+  </tbody>
+</table>
+    </div>
+
+    <!-- Complexity & Recurrences -->
+    <div class="topic-card">
+      <h2>3. Complexity Analysis &amp; Recurrence Relations</h2>
+      <div class="badges"><span class="badge">guaranteed Q5</span><span class="badge">3 sub-parts</span></div>
+
+      <p>Your professor's Q5 in both exams was a recurrence. The pattern: he gives you a recursive function (often called <code>miniMergeSort</code> or similar), and asks you to:</p>
+      <ol>
+        <li><b>5.1 Exact recurrence relation</b> — write T(n) = ... in terms of T of smaller arguments + non-recursive work</li>
+        <li><b>5.2 Closed form solution</b> — solve the recurrence; get T(n) = some explicit formula</li>
+        <li><b>5.3 Tightest asymptotic bound</b> — express in O notation</li>
+      </ol>
+
+      <h3>Step 1: Reading the Code → Recurrence</h3>
+      <p>Look at the code. Identify:</p>
+      <ul>
+        <li><b>Base case:</b> when the function returns immediately. T(small) = constant.</li>
+        <li><b>Recursive calls:</b> count how many, on what size input</li>
+        <li><b>Non-recursive work:</b> the time per call beyond the recursive calls</li>
+      </ul>
+      <pre class="code">def f(arr):
+  if arr.len() &lt;= 1: return arr        # base case: T(1) = c1
+  mid = arr.len() // 2
+  left = f(arr[:mid])                  # T(n/2) — one recursive call
+  right = f(arr[mid:])                 # T(n/2) — second recursive call
+  return merge(left, right)            # O(n) merge work
+# Recurrence: T(n) = 2T(n/2) + O(n), T(1) = O(1)</pre>
+
+      <h3>Step 2: Common Recurrences and Their Closed Forms</h3>
+      <table>
+        <thead><tr><th>Recurrence</th><th>Closed form</th><th>Big-O</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>T(n) = T(n-1) + O(1)</td><td>T(n) = n + c</td><td class="bound">O(n)</td><td>linear scan</td></tr>
+          <tr><td>T(n) = T(n-1) + O(n)</td><td>T(n) = n²/2 + ...</td><td class="bound">O(n²)</td><td>insertion sort</td></tr>
+          <tr><td>T(n) = T(n/2) + O(1)</td><td>T(n) = log₂n + c</td><td class="bound">O(log n)</td><td>binary search</td></tr>
+          <tr><td>T(n) = 2T(n/2) + O(1)</td><td>T(n) = 2n − 1</td><td class="bound">O(n)</td><td>tree traversal</td></tr>
+          <tr><td>T(n) = 2T(n/2) + O(n)</td><td>T(n) = n log₂n</td><td class="bound">O(n log n)</td><td>mergesort</td></tr>
+          <tr><td>T(n) = 2T(n−1) + O(1)</td><td>T(n) = 2ⁿ − 1</td><td class="bound">O(2ⁿ)</td><td>tower of hanoi</td></tr>
+          <tr><td>T(n) = T(n−1) + T(n−2) + O(1)</td><td>T(n) ≈ φⁿ</td><td class="bound">O(φⁿ)</td><td>naive Fibonacci</td></tr>
+        </tbody>
+      </table>
+
+      <h3>The Master Theorem (Quick)</h3>
+      <p>For T(n) = a·T(n/b) + f(n):</p>
+      <ul>
+        <li>If f(n) = O(n^(log_b(a) − ε)): T(n) = Θ(n^(log_b(a)))</li>
+        <li>If f(n) = Θ(n^(log_b(a))): T(n) = Θ(n^(log_b(a)) · log n)</li>
+        <li>If f(n) = Ω(n^(log_b(a) + ε)) and regularity: T(n) = Θ(f(n))</li>
+      </ul>
+      <p>For mergesort: a=2, b=2, f(n)=n. log_b(a) = 1. f(n) = Θ(n^1) → case 2 → T(n) = Θ(n log n). ✓</p>
+
+      <h3>Step 3: Big-O / Big-Ω / Big-Θ Definitions</h3>
+      <pre class="code">f(n) = O(g(n))   ⇔  ∃ c, n₀: ∀n ≥ n₀, f(n) ≤ c·g(n)         # upper bound
+f(n) = Ω(g(n))   ⇔  ∃ c, n₀: ∀n ≥ n₀, f(n) ≥ c·g(n)         # lower bound
+f(n) = Θ(g(n))   ⇔  f = O(g) AND f = Ω(g)                    # tight bound</pre>
+
+      <div class="warning"><b>Common mistake:</b> writing "O(n−1)" — your prof explicitly called this "isn't even a thing" in Exam 1. O notation absorbs constants; write O(n).</div>
+    
+      
+<h3>Visual: recursion tree for T(n) = 2T(n/2) + n</h3>
+<svg viewBox="0 0 600 290" xmlns="http://www.w3.org/2000/svg" style="background:#fafaf9;border-radius:6px;padding:8px">
+  <rect x="270" y="20" width="60" height="32" fill="#ede9fe" stroke="#312e81" stroke-width="2"/>
+  <text x="300" y="40" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="14">T(n)</text>
+  <text x="500" y="40" font-family="-apple-system,sans-serif" font-size="11" fill="#b45309" font-weight="700">Level 0: n</text>
+  <line x1="290" y1="52" x2="180" y2="80" stroke="#1c1917"/>
+  <line x1="310" y1="52" x2="420" y2="80" stroke="#1c1917"/>
+  <rect x="150" y="80" width="60" height="32" fill="#fef3c7" stroke="#1c1917" stroke-width="2"/>
+  <text x="180" y="100" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="13">T(n/2)</text>
+  <rect x="390" y="80" width="60" height="32" fill="#fef3c7" stroke="#1c1917" stroke-width="2"/>
+  <text x="420" y="100" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="13">T(n/2)</text>
+  <text x="500" y="100" font-family="-apple-system,sans-serif" font-size="11" fill="#b45309" font-weight="700">Level 1: 2·(n/2) = n</text>
+  <line x1="170" y1="112" x2="100" y2="140" stroke="#1c1917"/>
+  <line x1="190" y1="112" x2="240" y2="140" stroke="#1c1917"/>
+  <line x1="410" y1="112" x2="350" y2="140" stroke="#1c1917"/>
+  <line x1="430" y1="112" x2="490" y2="140" stroke="#1c1917"/>
+  <rect x="70" y="140" width="60" height="32" fill="#d1fae5" stroke="#1c1917" stroke-width="2"/>
+  <text x="100" y="160" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="12">T(n/4)</text>
+  <rect x="210" y="140" width="60" height="32" fill="#d1fae5" stroke="#1c1917" stroke-width="2"/>
+  <text x="240" y="160" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="12">T(n/4)</text>
+  <rect x="320" y="140" width="60" height="32" fill="#d1fae5" stroke="#1c1917" stroke-width="2"/>
+  <text x="350" y="160" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="12">T(n/4)</text>
+  <rect x="460" y="140" width="60" height="32" fill="#d1fae5" stroke="#1c1917" stroke-width="2"/>
+  <text x="490" y="160" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="12">T(n/4)</text>
+  <text x="500" y="170" font-family="-apple-system,sans-serif" font-size="11" fill="#b45309" font-weight="700" transform="translate(40 0)">Lvl 2: 4·(n/4)=n</text>
+  <text x="300" y="210" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="13">⋮  log₂(n) levels  ⋮</text>
+  <text x="300" y="245" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="14" font-weight="700" fill="#047857">Total: n × log₂(n) = Θ(n log n)</text>
+  <text x="300" y="270" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#57534e">Each level does n total work; log n levels until base case (size 1).</text>
+</svg>
+    
+      <h3>Lecture-style breakdown — full complexity hierarchy</h3>
+<p>Big-O orders functions by growth rate. Knowing this hierarchy is essential for asymptotic comparisons.</p>
+
+<h3>Visual: growth-rate hierarchy</h3>
+<svg viewBox="0 0 620 320" xmlns="http://www.w3.org/2000/svg" style="background:#fafaf9;border-radius:6px;padding:8px">
+  <line x1="40" y1="290" x2="600" y2="290" stroke="#1c1917" stroke-width="2"/>
+  <line x1="40" y1="20" x2="40" y2="290" stroke="#1c1917" stroke-width="2"/>
+  <text x="320" y="310" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#57534e">input size n →</text>
+  <text x="20" y="155" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#57534e" transform="rotate(-90 20 155)">running time →</text>
+
+  <text x="60" y="285" font-family="-apple-system,sans-serif" font-size="10">1</text>
+  <text x="160" y="285" font-family="-apple-system,sans-serif" font-size="10">10</text>
+  <text x="280" y="285" font-family="-apple-system,sans-serif" font-size="10">100</text>
+  <text x="400" y="285" font-family="-apple-system,sans-serif" font-size="10">1000</text>
+
+  <path d="M 50 285 L 600 280" stroke="#10b981" stroke-width="2" fill="none"/>
+  <text x="540" y="270" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#10b981">O(1)  constant</text>
+  <path d="M 50 285 Q 200 270 600 250" stroke="#3b82f6" stroke-width="2" fill="none"/>
+  <text x="540" y="245" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#3b82f6">O(log n)</text>
+  <path d="M 50 285 L 600 200" stroke="#8b5cf6" stroke-width="2" fill="none"/>
+  <text x="540" y="195" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#8b5cf6">O(n)  linear</text>
+  <path d="M 50 285 Q 250 270 600 130" stroke="#f59e0b" stroke-width="2" fill="none"/>
+  <text x="540" y="125" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#f59e0b">O(n log n)</text>
+  <path d="M 50 285 Q 250 230 500 50" stroke="#ef4444" stroke-width="2" fill="none"/>
+  <text x="490" y="45" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#ef4444">O(n²)</text>
+  <path d="M 50 285 Q 100 285 200 50" stroke="#7f1d1d" stroke-width="2.5" fill="none"/>
+  <text x="220" y="40" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#7f1d1d">O(2ⁿ)  exponential</text>
+</svg>
+
+<h3>Master Theorem — three cases visualized</h3>
+<p>For T(n) = a·T(n/b) + f(n), let c = log_b(a):</p>
+<svg viewBox="0 0 620 230" xmlns="http://www.w3.org/2000/svg" style="background:#fafaf9;border-radius:6px;padding:8px">
+  <rect x="20" y="20" width="190" height="180" fill="#fee2e2" stroke="#b91c1c" stroke-width="2" rx="6"/>
+  <text x="115" y="45" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#b91c1c">Case 1: leaves dominate</text>
+  <text x="115" y="65" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11">f(n) = O(n^(c-ε))</text>
+  <text x="115" y="80" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11">Recursion outpaces work</text>
+  <text x="115" y="105" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="14" fill="#b91c1c">T(n) = Θ(n^c)</text>
+  <text x="115" y="135" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11">Example:</text>
+  <text x="115" y="150" text-anchor="middle" font-family="monospace" font-size="11">T(n) = 4T(n/2) + n</text>
+  <text x="115" y="170" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11">c=2, f=n &lt; n²</text>
+  <text x="115" y="188" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#b91c1c">→ Θ(n²)</text>
+
+  <rect x="220" y="20" width="190" height="180" fill="#fef3c7" stroke="#b45309" stroke-width="2" rx="6"/>
+  <text x="315" y="45" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#b45309">Case 2: balanced</text>
+  <text x="315" y="65" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11">f(n) = Θ(n^c)</text>
+  <text x="315" y="80" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11">Each level same work</text>
+  <text x="315" y="105" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="14" fill="#b45309">T(n) = Θ(n^c · log n)</text>
+  <text x="315" y="135" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11">Example:</text>
+  <text x="315" y="150" text-anchor="middle" font-family="monospace" font-size="11">T(n) = 2T(n/2) + n</text>
+  <text x="315" y="170" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11">c=1, f=n = Θ(n)</text>
+  <text x="315" y="188" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#b45309">→ Θ(n log n)</text>
+
+  <rect x="420" y="20" width="190" height="180" fill="#d1fae5" stroke="#047857" stroke-width="2" rx="6"/>
+  <text x="515" y="45" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#047857">Case 3: root dominates</text>
+  <text x="515" y="65" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11">f(n) = Ω(n^(c+ε))</text>
+  <text x="515" y="80" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11">Top-level work biggest</text>
+  <text x="515" y="105" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="14" fill="#047857">T(n) = Θ(f(n))</text>
+  <text x="515" y="135" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11">Example:</text>
+  <text x="515" y="150" text-anchor="middle" font-family="monospace" font-size="11">T(n) = 2T(n/2) + n²</text>
+  <text x="515" y="170" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11">c=1, f=n² &gt; n</text>
+  <text x="515" y="188" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#047857">→ Θ(n²)</text>
+</svg>
+
+<h3>Recipe: code → recurrence in 3 steps</h3>
+<svg viewBox="0 0 620 220" xmlns="http://www.w3.org/2000/svg" style="background:#fafaf9;border-radius:6px;padding:8px">
+  <rect x="20" y="20" width="180" height="180" fill="#ede9fe" stroke="#312e81" stroke-width="2" rx="6"/>
+  <text x="110" y="45" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#312e81">Step 1: Find base case</text>
+  <text x="110" y="70" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11">Look for the if that</text>
+  <text x="110" y="86" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11">returns immediately</text>
+  <text x="110" y="120" text-anchor="middle" font-family="monospace" font-size="11" fill="#1c1917">if n &lt;= 1: return 1</text>
+  <text x="110" y="155" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#312e81">T(1) = c</text>
+
+  <rect x="220" y="20" width="180" height="180" fill="#fef3c7" stroke="#b45309" stroke-width="2" rx="6"/>
+  <text x="310" y="45" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#b45309">Step 2: Count rec calls</text>
+  <text x="310" y="70" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11">How many self-calls</text>
+  <text x="310" y="86" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11">on what size?</text>
+  <text x="310" y="120" text-anchor="middle" font-family="monospace" font-size="11" fill="#1c1917">return f(n/2)+f(n/2)</text>
+  <text x="310" y="155" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#b45309">2 calls of size n/2</text>
+  <text x="310" y="175" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" fill="#b45309">→ 2T(n/2)</text>
+
+  <rect x="420" y="20" width="190" height="180" fill="#d1fae5" stroke="#047857" stroke-width="2" rx="6"/>
+  <text x="515" y="45" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#047857">Step 3: Add non-rec work</text>
+  <text x="515" y="70" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11">Loops, comparisons,</text>
+  <text x="515" y="86" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11">single ops</text>
+  <text x="515" y="120" text-anchor="middle" font-family="monospace" font-size="11" fill="#1c1917">for i in 0..n: x++</text>
+  <text x="515" y="155" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#047857">+ n  → 2T(n/2) + n</text>
+  <text x="515" y="178" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" fill="#047857">T(n) = 2T(n/2) + n</text>
+</svg>
+
+<h3>Common mistakes that cost points</h3>
+<div class="warning">
+<ul style="margin:0">
+<li><b>O(n−1):</b> drop the constant — it's O(n).</li>
+<li><b>O(2n):</b> drop the constant — it's O(n).</li>
+<li><b>"O(n log n) is between O(n) and O(n²)"</b> — true but say "Θ(n log n)" when asked for tightest bound.</li>
+<li><b>Mixing O and Ω:</b> O is upper bound, Ω is lower bound, Θ is both. For "tightest," use Θ.</li>
+<li><b>Forgetting the base case:</b> a recurrence without T(1) = c is incomplete.</li>
+</ul>
+</div>
+    </div>
+
+    <!-- Sorting -->
+    <div class="topic-card">
+      <h2>4. Sorting Algorithms</h2>
+      <div class="badges"><span class="badge">Q4 territory</span></div>
+
+      <h3>Comparison Sorts — Side by Side</h3>
+      <table>
+        <thead><tr><th>Algorithm</th><th>Best</th><th>Worst</th><th>Average</th><th>Space</th><th>Stable?</th><th>In-place?</th></tr></thead>
+        <tbody>
+          <tr><td>Bubble sort</td><td class="bound">O(n)</td><td class="bound">O(n²)</td><td class="bound">O(n²)</td><td class="bound">O(1)</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Selection sort</td><td class="bound">O(n²)</td><td class="bound">O(n²)</td><td class="bound">O(n²)</td><td class="bound">O(1)</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Insertion sort</td><td class="bound">O(n)</td><td class="bound">O(n²)</td><td class="bound">O(n²)</td><td class="bound">O(1)</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Mergesort</td><td class="bound">O(n log n)</td><td class="bound">O(n log n)</td><td class="bound">O(n log n)</td><td class="bound">O(n)</td><td>Yes</td><td>No</td></tr>
+          <tr><td>Quicksort</td><td class="bound">O(n log n)</td><td class="bound">O(n²)</td><td class="bound">O(n log n)</td><td class="bound">O(log n)</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Heapsort</td><td class="bound">O(n log n)</td><td class="bound">O(n log n)</td><td class="bound">O(n log n)</td><td class="bound">O(1)</td><td>No</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Stability — The Definition</h3>
+      <div class="key-fact">A sort is <b>stable</b> if it preserves the relative order of elements with equal keys. If you sort records by "age" and Alice and Bob both age 30 with Alice first in input, they're still Alice→Bob in output of a stable sort.</div>
+
+      <h3>Mergesort Pseudocode</h3>
+      <pre class="code">MERGE-SORT(A, lo, hi):
+  if lo &gt;= hi: return
+  mid = (lo + hi) // 2
+  MERGE-SORT(A, lo, mid)
+  MERGE-SORT(A, mid+1, hi)
+  MERGE(A, lo, mid, hi)
+
+MERGE(A, lo, mid, hi):
+  L = A[lo..mid]; R = A[mid+1..hi]
+  i = j = 0; k = lo
+  while i &lt; len(L) and j &lt; len(R):
+    if L[i] &lt;= R[j]:           # &lt;= for stability
+      A[k] = L[i]; i++
+    else:
+      A[k] = R[j]; j++
+    k++
+  copy remaining of L or R</pre>
+
+      <h3>Quicksort Pseudocode</h3>
+      <pre class="code">QUICKSORT(A, lo, hi):
+  if lo &lt; hi:
+    p = PARTITION(A, lo, hi)
+    QUICKSORT(A, lo, p-1)
+    QUICKSORT(A, p+1, hi)
+
+PARTITION(A, lo, hi):                # Lomuto scheme
+  pivot = A[hi]
+  i = lo - 1
+  for j = lo to hi-1:
+    if A[j] &lt;= pivot:
+      i++; swap A[i], A[j]
+  swap A[i+1], A[hi]
+  return i+1</pre>
+
+      <h3>When Asked: "Sort with a Twist"</h3>
+      <p>Your prof's Q4 is usually a variant: "stable sort," "sort with a custom comparator," "sort that handles ties via secondary key." Approach:</p>
+      <ol>
+        <li>Pick a sort that satisfies the constraint (mergesort if stability needed; insertion if nearly-sorted)</li>
+        <li>Modify the comparison only — never the structure</li>
+        <li>Re-derive the complexity (usually unchanged)</li>
+      </ol>
+    </div>
+
+
+    <!-- Dictionaries -->
+    <div class="topic-card">
+      <h2>5. Dictionaries — Hash Tables and Association Lists</h2>
+      <div class="badges"><span class="badge">Q3 territory</span></div>
+
+      <h3>Association List</h3>
+      <p>Linked list of (key, value) pairs. Lookup: scan from head — O(n).</p>
+      <pre class="code">def get(self, k):
+  n = self.head
+  while n != None:
+    if n.key == k: return n.value
+    n = n.next
+  return None    # absent</pre>
+
+      <h3>Hash Table — Chaining</h3>
+      <pre class="code">class HashTable:
+  let buckets: VecC[OrC(AssocList?, NoneC)]
+  let size: nat?
+
+  def get(self, k):
+    let b = self.buckets[hash(k) % self.buckets.len()]
+    return b.get(k) if b else None
+
+  def put(self, k, v):
+    let i = hash(k) % self.buckets.len()
+    if self.buckets[i] == None: self.buckets[i] = AssocList()
+    self.buckets[i].put(k, v)
+    self.size += 1
+    if self.size / self.buckets.len() &gt; LOAD_FACTOR: self.resize()</pre>
+
+      <h3>Operation Costs</h3>
+      <table>
+        <thead><tr><th>Op</th><th>Assoc list</th><th>Hash table avg</th><th>Hash table worst</th></tr></thead>
+        <tbody>
+          <tr><td>get</td><td class="bound">O(n)</td><td class="bound">O(1)</td><td class="bound">O(n)</td></tr>
+          <tr><td>put</td><td class="bound">O(n)</td><td class="bound">O(1)</td><td class="bound">O(n)</td></tr>
+          <tr><td>del</td><td class="bound">O(n)</td><td class="bound">O(1)</td><td class="bound">O(n)</td></tr>
+          <tr><td>space</td><td class="bound">O(n)</td><td class="bound">O(n+m)</td><td class="bound">O(n+m)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Open Indexing (direct addressing)</h3>
+      <p>If keys are integers in [0..m-1], A[k] = v. Always O(1). Space O(m), regardless of n.</p>
+
+      <h3>Common Trap: "Dict-Backed-Queue" (Q3 in Exam 1)</h3>
+      <p>Implement a queue using <i>only</i> a dictionary. Trick: use the dict to map an integer index → element. Maintain <code>front_index</code> and <code>back_index</code>.</p>
+      <pre class="code">class DictBackedQueue[T]:
+  let store: HashTable[nat, T]
+  let front_idx: nat
+  let back_idx: nat
+
+  def __init__(self):
+    self.store = HashTable()
+    self.front_idx = 0
+    self.back_idx = 0
+
+  def empty?(self): return self.front_idx == self.back_idx
+  def enqueue(self, x):
+    self.store.put(self.back_idx, x)
+    self.back_idx += 1                 # O(1)
+  def dequeue(self):
+    let x = self.store.get(self.front_idx)
+    self.store.del(self.front_idx)
+    self.front_idx += 1                # O(1)
+    return x</pre>
+
+      <p><b>Invariant:</b> <code>store</code> contains exactly the entries for keys in [front_idx, back_idx). All three operations are <b>O(1) expected</b>.</p>
+    
+      
+<h3>Visual: three dictionary representations side-by-side</h3>
+<svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" style="background:#fafaf9;border-radius:6px;padding:8px">
+  <text x="100" y="20" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#312e81">Open Indexing</text>
+  <text x="300" y="20" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#312e81">Hash Table</text>
+  <text x="500" y="20" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#312e81">Association List</text>
+  <rect x="40" y="40" width="120" height="30" fill="#fef3c7" stroke="#1c1917"/>
+  <text x="100" y="58" text-anchor="middle" font-family="Georgia" font-size="12">A[k] = v</text>
+  <text x="100" y="85" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#057a55" font-weight="700">O(1) all ops</text>
+  <text x="100" y="105" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#b91c1c">O(m) space</text>
+  <text x="100" y="120" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9" fill="#57534e" font-style="italic">int keys 0..m-1</text>
+  <rect x="240" y="40" width="120" height="30" fill="#fef3c7" stroke="#1c1917"/>
+  <text x="300" y="58" text-anchor="middle" font-family="Georgia" font-size="12">A[hash(k)]→list</text>
+  <text x="300" y="85" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#057a55" font-weight="700">O(1) expected</text>
+  <text x="300" y="105" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#b91c1c">O(n) worst</text>
+  <text x="300" y="120" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9" fill="#57534e" font-style="italic">any hashable key</text>
+  <rect x="440" y="40" width="120" height="30" fill="#fef3c7" stroke="#1c1917"/>
+  <text x="500" y="58" text-anchor="middle" font-family="Georgia" font-size="12">linked (k,v) pairs</text>
+  <text x="500" y="85" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#b91c1c" font-weight="700">O(n) all ops</text>
+  <text x="500" y="105" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#057a55">O(n) space</text>
+  <text x="500" y="120" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9" fill="#57534e" font-style="italic">any equatable key</text>
+  <text x="300" y="160" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="13" font-weight="700" fill="#312e81">Bounded int keys → open indexing.   Big universe → hash table.   Tiny n / weird keys → assoc list.</text>
+</svg>
+    </div>
+
+    <!-- Hash table details -->
+    <div class="topic-card">
+      <h2>6. Hashing — Collisions, Load Factor, Probing</h2>
+      <div class="badges"><span class="badge">often Q3 / mid</span></div>
+
+      <h3>Collision Resolution</h3>
+      <table>
+        <thead><tr><th>Method</th><th>How</th><th>Pros</th><th>Cons</th></tr></thead>
+        <tbody>
+          <tr><td>Chaining</td><td>each bucket = assoc list</td><td>simple delete; tolerates high load</td><td>extra pointers</td></tr>
+          <tr><td>Linear probing</td><td>h(k), h(k)+1, h(k)+2 mod m</td><td>cache-friendly</td><td>primary clustering</td></tr>
+          <tr><td>Quadratic probing</td><td>h(k)+i² mod m</td><td>less clustering</td><td>may not visit all slots</td></tr>
+          <tr><td>Double hashing</td><td>h₁(k) + i·h₂(k) mod m</td><td>near-uniform</td><td>more hash work</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Load Factor α = n/m</h3>
+      <ul>
+        <li>Chaining: keep α ≤ 1 → expected chain length O(1)</li>
+        <li>Open addressing: keep α ≤ 0.75 (ish), or probe sequences explode</li>
+      </ul>
+
+      <h3>Resize</h3>
+      <p>Double m, rehash all n entries. Cost O(n) but amortized O(1) per put (over many puts). This is dynamic-array reasoning.</p>
+
+      <h3>Open Addressing Deletion Gotcha</h3>
+      <div class="warning">When you delete from open addressing, you can't just set the slot to NIL — future probes might terminate early. Use a <b>tombstone</b> (special sentinel meaning "deleted, but probe through"). Or rehash everything periodically.</div>
+    
+      
+<h3>Animation: chaining when keys collide</h3>
+<svg viewBox="0 0 500 290" xmlns="http://www.w3.org/2000/svg" style="background:#fafaf9;border-radius:6px;padding:8px">
+  <defs><marker id="arrowH" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#047857"/></marker></defs>
+  <text x="60" y="30" font-family="-apple-system,sans-serif" font-weight="700" font-size="13">Buckets:</text>
+  <g font-family="-apple-system,sans-serif" font-size="13" font-weight="700">
+    <rect x="40" y="50" width="50" height="34" fill="#fef3c7" stroke="#1c1917"/><text x="65" y="73" text-anchor="middle">[0]</text>
+    <rect x="40" y="90" width="50" height="34" fill="#fef3c7" stroke="#1c1917"/><text x="65" y="113" text-anchor="middle">[1]</text>
+    <rect x="40" y="130" width="50" height="34" fill="#fef3c7" stroke="#1c1917"/><text x="65" y="153" text-anchor="middle">[2]</text>
+    <rect x="40" y="170" width="50" height="34" fill="#fef3c7" stroke="#1c1917"/><text x="65" y="193" text-anchor="middle">[3]</text>
+    <rect x="40" y="210" width="50" height="34" fill="#fef3c7" stroke="#1c1917"/><text x="65" y="233" text-anchor="middle">[4]</text>
+    <rect x="40" y="250" width="50" height="34" fill="#fed7aa" stroke="#b91c1c" stroke-width="2"/><text x="65" y="273" text-anchor="middle" fill="#b91c1c">[5]</text>
+  </g>
+  <g><animate attributeName="opacity" values="0;0;1;1" dur="9s" repeatCount="indefinite" keyTimes="0;0.1;0.15;1"/>
+    <line x1="90" y1="267" x2="115" y2="267" stroke="#047857" stroke-width="2" marker-end="url(#arrowH)"/>
+    <rect x="120" y="252" width="60" height="30" fill="#d1fae5" stroke="#047857"/>
+    <text x="150" y="271" text-anchor="middle" font-family="Georgia" font-weight="bold">"12"</text></g>
+  <g><animate attributeName="opacity" values="0;0;1;1" dur="9s" repeatCount="indefinite" keyTimes="0;0.4;0.45;1"/>
+    <line x1="180" y1="267" x2="195" y2="267" stroke="#047857" stroke-width="2" marker-end="url(#arrowH)"/>
+    <rect x="200" y="252" width="60" height="30" fill="#d1fae5" stroke="#047857"/>
+    <text x="230" y="271" text-anchor="middle" font-family="Georgia" font-weight="bold">"19"</text></g>
+  <g><animate attributeName="opacity" values="0;0;1;1" dur="9s" repeatCount="indefinite" keyTimes="0;0.7;0.75;1"/>
+    <line x1="260" y1="267" x2="275" y2="267" stroke="#047857" stroke-width="2" marker-end="url(#arrowH)"/>
+    <rect x="280" y="252" width="60" height="30" fill="#d1fae5" stroke="#047857"/>
+    <text x="310" y="271" text-anchor="middle" font-family="Georgia" font-weight="bold">"33"</text></g>
+  <text x="250" y="50" font-family="-apple-system,sans-serif" font-size="14" font-weight="700" fill="#312e81">m=7,  h(k) = k mod 7  →  all hash to 5</text>
+  <text x="250" y="80" font-family="-apple-system,sans-serif" font-size="12" fill="#57534e">Insertions: put("12"), put("19"), put("33")</text>
+  <text x="250" y="110" font-family="-apple-system,sans-serif" font-size="12" fill="#57534e">Chain grows at bucket [5]; lookup walks the chain.</text>
+</svg>
+    </div>
+
+    <!-- Graphs -->
+    <div class="topic-card">
+      <h2>7. Graphs — Representation, Properties, Notation</h2>
+      <div class="badges"><span class="badge">Q4-Q6 territory</span></div>
+
+      <h3>Notation</h3>
+      <ul>
+        <li><b>G = (V, E)</b>: graph G with vertex set V and edge set E</li>
+        <li><b>|V| = n, |E| = m</b>: vertex/edge counts</li>
+        <li><b>(u, v)</b>: directed edge u → v</li>
+        <li><b>{u, v}</b>: undirected edge</li>
+        <li><b>w(u, v)</b>: weight of edge (u, v)</li>
+        <li><b>Adj[u]</b>: u's adjacency list</li>
+        <li><b>π[v]</b>: predecessor of v in search tree</li>
+        <li><b>δ(s, v)</b>: TRUE shortest distance from s to v</li>
+        <li><b>d[v]</b>: algorithm's CURRENT estimate of distance to v</li>
+        <li><b>NIL</b>: undefined / no value sentinel</li>
+        <li><b>Δ (delta, capital)</b>: maximum vertex degree in the graph</li>
+      </ul>
+
+      <h3>Storage Comparison</h3>
+      <table>
+        <thead><tr><th></th><th>Adj. list</th><th>Adj. matrix</th></tr></thead>
+        <tbody>
+          <tr><td>Space</td><td class="bound">O(V+E)</td><td class="bound">O(V²)</td></tr>
+          <tr><td>Has edge?</td><td class="bound">O(deg)</td><td class="bound">O(1)</td></tr>
+          <tr><td>List neighbors of u</td><td class="bound">O(deg(u))</td><td class="bound">O(V)</td></tr>
+          <tr><td>Best for</td><td>sparse graphs</td><td>dense graphs</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Graph Types — Quick Vocabulary</h3>
+      <ul>
+        <li><b>Directed vs Undirected</b>: arrows vs plain lines</li>
+        <li><b>Weighted vs Unweighted</b>: number on each edge or not</li>
+        <li><b>Connected vs Disconnected</b>: every pair reachable or not</li>
+        <li><b>Cyclic vs Acyclic</b>: contains a cycle or doesn't (DAG = directed acyclic)</li>
+        <li><b>Sparse vs Dense</b>: |E| ≈ |V| vs |E| ≈ |V|²</li>
+        <li><b>Strongly connected (digraph)</b>: every pair u,v reach each other both ways</li>
+        <li><b>Weakly connected (digraph)</b>: connected if you ignore arrow directions</li>
+      </ul>
+
+      <h3>Labeled Digraphs (Q6 in Exam 1)</h3>
+      <p>This is the "letter graph" question — vertices are letters, edges have characters. Words = paths along edges. Asks for shortest word in some sense; uses BFS or modified BFS.</p>
+      <p>Answer for the running time was <b>O(m·Δ)</b> — m edges times max degree. In a labeled digraph the algorithm explores via labels, so each edge is processed proportional to alphabet size or degree.</p>
+    
+      
+<h3>Cheat sheet: graph notation</h3>
+<svg viewBox="0 0 600 250" xmlns="http://www.w3.org/2000/svg" style="background:#fafaf9;border-radius:6px;padding:8px">
+  <line x1="80" y1="100" x2="200" y2="100" stroke="#047857" stroke-width="3"/>
+  <line x1="200" y1="100" x2="320" y2="100" stroke="#047857" stroke-width="3"/>
+  <circle cx="80" cy="100" r="22" fill="#b91c1c" stroke="#1c1917" stroke-width="2.5"/>
+  <text x="80" y="100" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="16" fill="#fff">s</text>
+  <circle cx="200" cy="100" r="22" fill="#fef3c7" stroke="#1c1917" stroke-width="2.5"/>
+  <text x="200" y="100" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="16">u</text>
+  <circle cx="320" cy="100" r="22" fill="#fef3c7" stroke="#1c1917" stroke-width="2.5"/>
+  <text x="320" y="100" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="16">v</text>
+  <text x="80" y="135" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#1e40af" font-weight="700">π[s]=NIL</text>
+  <text x="80" y="148" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#047857" font-weight="700">δ(s,s)=0</text>
+  <text x="200" y="135" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#1e40af" font-weight="700">π[u]=s</text>
+  <text x="200" y="148" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#047857" font-weight="700">δ(s,u)=1</text>
+  <text x="320" y="135" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#1e40af" font-weight="700">π[v]=u</text>
+  <text x="320" y="148" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#047857" font-weight="700">δ(s,v)=2</text>
+  <text x="420" y="60" font-family="-apple-system,sans-serif" font-size="13" font-weight="700" fill="#312e81">Vocabulary:</text>
+  <text x="420" y="80" font-family="-apple-system,sans-serif" font-size="11">π[v] = predecessor in tree</text>
+  <text x="420" y="98" font-family="-apple-system,sans-serif" font-size="11">δ(s,v) = TRUE shortest dist</text>
+  <text x="420" y="116" font-family="-apple-system,sans-serif" font-size="11">d[v] = current estimate</text>
+  <text x="420" y="134" font-family="-apple-system,sans-serif" font-size="11">NIL = "no value yet"</text>
+  <text x="420" y="152" font-family="-apple-system,sans-serif" font-size="11">|V|=n, |E|=m</text>
+  <text x="420" y="170" font-family="-apple-system,sans-serif" font-size="11">Δ = max degree</text>
+  <text x="200" y="210" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" fill="#312e81">δ is the TRUTH; d is the ALGORITHM\'S GUESS.</text>
+  <text x="200" y="230" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11">When v is settled: d[v] = δ(s,v).</text>
+</svg>
+    </div>
+
+    <!-- BFS -->
+    <div class="topic-card">
+      <h2>8. BFS — Breadth-First Search</h2>
+      <div class="badges"><span class="badge">Q4 in Exam Redo (8 pts)</span></div>
+
+      <h3>Pseudocode</h3>
+      <pre class="code">BFS(G, s):
+  for each v in V: color[v]=WHITE; d[v]=∞; π[v]=NIL
+  color[s]=GRAY; d[s]=0
+  Q = empty queue
+  ENQUEUE(Q, s)
+  while Q not empty:
+    u = DEQUEUE(Q)
+    for each v in Adj[u]:
+      if color[v] == WHITE:
+        color[v]=GRAY; d[v]=d[u]+1; π[v]=u
+        ENQUEUE(Q, v)
+    color[u]=BLACK</pre>
+
+      <h3>Q4.1 Pattern: "Discovery Order and Table"</h3>
+      <p>Worth 4 pts. Three parts of credit:</p>
+      <ul>
+        <li><b>+1 pt</b> mostly correct discovery order</li>
+        <li><b>+1 pt</b> correct distances</li>
+        <li><b>+2 pts</b> correct parent (π) pointers</li>
+      </ul>
+      <p>Always show: <code>order = [s, ...]</code>, then a table:</p>
+      <table>
+        <thead><tr><th>v</th><th>d[v]</th><th>π[v]</th></tr></thead>
+        <tbody><tr><td>s</td><td>0</td><td>NIL</td></tr><tr><td>...</td><td>...</td><td>...</td></tr></tbody>
+      </table>
+
+      <h3>Q4.2 Pattern: "What Changes if You Vary Adj List?"</h3>
+      <p>Worth 2 pts. Key insight:</p>
+      <div class="key-fact"><b>Discovery order and π[v] CAN change</b> (depending on adjacency order). <b>d[v] does NOT change</b> (it's the true shortest distance — invariant of BFS).</div>
+
+      <h3>Q4.3 Pattern: "State the Queue Order Fact"</h3>
+      <p>Worth 2 pts. Answer:</p>
+      <ul>
+        <li>The queue is FIFO</li>
+        <li>Queue contents have non-decreasing d[u] (i.e., dequeue order is non-decreasing distance)</li>
+        <li><b>Therefore</b> when v is first discovered, the path through its predecessor is shortest</li>
+      </ul>
+
+      <h3>Complexity</h3>
+      <p><b>Time:</b> O(V + E). <b>Space:</b> O(V).</p>
+    
+      
+<h3>Animation: BFS expanding wave-by-wave</h3>
+<svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" style="background:#fafaf9;border-radius:6px;padding:8px">
+  <line x1="60" y1="100" x2="180" y2="50" stroke="#047857" stroke-width="3"/>
+  <line x1="60" y1="100" x2="180" y2="150" stroke="#047857" stroke-width="3"/>
+  <line x1="180" y1="50" x2="300" y2="50" stroke="#047857" stroke-width="3"/>
+  <line x1="180" y1="150" x2="300" y2="150" stroke="#047857" stroke-width="3"/>
+  <line x1="300" y1="50" x2="300" y2="150" stroke="#a8a29e" stroke-width="1.5"/>
+  <line x1="300" y1="150" x2="420" y2="150" stroke="#047857" stroke-width="3"/>
+  <circle cx="60" cy="100" r="25" fill="none" stroke="#b91c1c" stroke-width="2">
+    <animate attributeName="r" values="25;120;25" dur="6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.7;0;0.7" dur="6s" repeatCount="indefinite"/></circle>
+  <circle cx="60" cy="100" r="22" fill="#b91c1c" stroke="#1c1917" stroke-width="2.5"/>
+  <text x="60" y="100" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="16" fill="#fff">s</text>
+  <circle cx="180" cy="50" r="22" fill="#fff" stroke="#1c1917" stroke-width="2.5">
+    <animate attributeName="fill" values="#fff;#fff;#f59e0b;#f59e0b;#f59e0b;#fff" dur="6s" repeatCount="indefinite" keyTimes="0;0.15;0.2;0.85;0.99;1"/></circle>
+  <text x="180" y="50" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="16">a</text>
+  <circle cx="180" cy="150" r="22" fill="#fff" stroke="#1c1917" stroke-width="2.5">
+    <animate attributeName="fill" values="#fff;#fff;#f59e0b;#f59e0b;#f59e0b;#fff" dur="6s" repeatCount="indefinite" keyTimes="0;0.15;0.2;0.85;0.99;1"/></circle>
+  <text x="180" y="150" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="16">b</text>
+  <circle cx="300" cy="50" r="22" fill="#fff" stroke="#1c1917" stroke-width="2.5">
+    <animate attributeName="fill" values="#fff;#fff;#fff;#10b981;#10b981;#fff" dur="6s" repeatCount="indefinite" keyTimes="0;0.3;0.35;0.4;0.99;1"/></circle>
+  <text x="300" y="50" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="16">c</text>
+  <circle cx="300" cy="150" r="22" fill="#fff" stroke="#1c1917" stroke-width="2.5">
+    <animate attributeName="fill" values="#fff;#fff;#fff;#10b981;#10b981;#fff" dur="6s" repeatCount="indefinite" keyTimes="0;0.3;0.35;0.4;0.99;1"/></circle>
+  <text x="300" y="150" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="16">d</text>
+  <circle cx="420" cy="150" r="22" fill="#fff" stroke="#1c1917" stroke-width="2.5">
+    <animate attributeName="fill" values="#fff;#fff;#fff;#fff;#3b82f6;#fff" dur="6s" repeatCount="indefinite" keyTimes="0;0.5;0.55;0.6;0.99;1"/></circle>
+  <text x="420" y="150" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="16">e</text>
+  <text x="60" y="200" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="middle">L0</text>
+  <text x="180" y="200" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#f59e0b" text-anchor="middle">L1</text>
+  <text x="300" y="200" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#10b981" text-anchor="middle">L2</text>
+  <text x="420" y="200" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#3b82f6" text-anchor="middle">L3</text>
+</svg>
+    </div>
+
+    <!-- DFS -->
+    <div class="topic-card">
+      <h2>9. DFS — Depth-First Search</h2>
+
+      <h3>Pseudocode</h3>
+      <pre class="code">DFS(G):
+  for each v: color[v]=WHITE; π[v]=NIL
+  time = 0
+  for each v: if color[v]==WHITE: VISIT(v)
+
+VISIT(u):
+  color[u]=GRAY; d[u] = ++time
+  for each v in Adj[u]:
+    if color[v]==WHITE:
+      π[v] = u; VISIT(v)
+  color[u]=BLACK; f[u] = ++time</pre>
+
+      <h3>Edge Classification (directed)</h3>
+      <ul>
+        <li><b>Tree edge:</b> (u,v), v white when traversed</li>
+        <li><b>Back edge:</b> (u,v), v gray (on stack) — closes a CYCLE</li>
+        <li><b>Forward edge:</b> (u,v), v black, d[u] &lt; d[v] (descendant)</li>
+        <li><b>Cross edge:</b> (u,v), v black, d[u] &gt; d[v] (other subtree)</li>
+      </ul>
+
+      <h3>Applications</h3>
+      <ul>
+        <li>Cycle detection: any back edge → cycle</li>
+        <li>Topological sort: reverse finish-time order on a DAG</li>
+        <li>Strongly connected components (Kosaraju, Tarjan)</li>
+        <li>Path-finding (any path)</li>
+      </ul>
+
+      <h3>BFS vs DFS</h3>
+      <table>
+        <thead><tr><th></th><th>BFS</th><th>DFS</th></tr></thead>
+        <tbody>
+          <tr><td>Data structure</td><td>queue (FIFO)</td><td>stack / recursion</td></tr>
+          <tr><td>Shortest path?</td><td>Yes (in hops)</td><td>No</td></tr>
+          <tr><td>Cycle detection</td><td>awkward</td><td>via back edges, easy</td></tr>
+          <tr><td>Time / Space</td><td class="bound">O(V+E) / O(V)</td><td class="bound">O(V+E) / O(V)</td></tr>
+        </tbody>
+      </table>
+    
+      
+<h3>Animation: DFS plunging deep</h3>
+<svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" style="background:#fafaf9;border-radius:6px;padding:8px">
+  <line x1="60" y1="100" x2="180" y2="50" stroke="#047857" stroke-width="3"/>
+  <line x1="60" y1="100" x2="180" y2="150" stroke="#a8a29e" stroke-width="1.5"/>
+  <line x1="180" y1="50" x2="300" y2="50" stroke="#047857" stroke-width="3"/>
+  <line x1="180" y1="150" x2="300" y2="150" stroke="#a8a29e" stroke-width="1.5"/>
+  <line x1="300" y1="50" x2="300" y2="150" stroke="#047857" stroke-width="3"/>
+  <line x1="300" y1="150" x2="420" y2="150" stroke="#047857" stroke-width="3"/>
+  <circle cx="60" cy="100" r="22" fill="#b91c1c" stroke="#1c1917" stroke-width="2.5"/>
+  <text x="60" y="100" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="16" fill="#fff">s</text>
+  <circle cx="180" cy="50" r="22" fill="#fff" stroke="#1c1917" stroke-width="2.5">
+    <animate attributeName="fill" values="#fff;#312e81;#312e81;#fff" dur="6s" repeatCount="indefinite" keyTimes="0;0.15;0.99;1"/></circle>
+  <text x="180" y="50" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="16">
+    <animate attributeName="fill" values="#1c1917;#fff;#fff;#1c1917" dur="6s" repeatCount="indefinite" keyTimes="0;0.15;0.99;1"/>a</text>
+  <circle cx="300" cy="50" r="22" fill="#fff" stroke="#1c1917" stroke-width="2.5">
+    <animate attributeName="fill" values="#fff;#fff;#312e81;#312e81;#fff" dur="6s" repeatCount="indefinite" keyTimes="0;0.25;0.3;0.99;1"/></circle>
+  <text x="300" y="50" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="16">
+    <animate attributeName="fill" values="#1c1917;#1c1917;#fff;#fff;#1c1917" dur="6s" repeatCount="indefinite" keyTimes="0;0.25;0.3;0.99;1"/>c</text>
+  <circle cx="300" cy="150" r="22" fill="#fff" stroke="#1c1917" stroke-width="2.5">
+    <animate attributeName="fill" values="#fff;#fff;#312e81;#312e81;#fff" dur="6s" repeatCount="indefinite" keyTimes="0;0.4;0.45;0.99;1"/></circle>
+  <text x="300" y="150" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="16">
+    <animate attributeName="fill" values="#1c1917;#1c1917;#fff;#fff;#1c1917" dur="6s" repeatCount="indefinite" keyTimes="0;0.4;0.45;0.99;1"/>d</text>
+  <circle cx="420" cy="150" r="22" fill="#fff" stroke="#1c1917" stroke-width="2.5">
+    <animate attributeName="fill" values="#fff;#fff;#312e81;#312e81;#fff" dur="6s" repeatCount="indefinite" keyTimes="0;0.55;0.6;0.99;1"/></circle>
+  <text x="420" y="150" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="16">
+    <animate attributeName="fill" values="#1c1917;#1c1917;#fff;#fff;#1c1917" dur="6s" repeatCount="indefinite" keyTimes="0;0.55;0.6;0.99;1"/>e</text>
+  <circle cx="180" cy="150" r="22" fill="#fff" stroke="#1c1917" stroke-width="2.5">
+    <animate attributeName="fill" values="#fff;#fff;#312e81;#312e81;#fff" dur="6s" repeatCount="indefinite" keyTimes="0;0.8;0.85;0.99;1"/></circle>
+  <text x="180" y="150" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="16">
+    <animate attributeName="fill" values="#1c1917;#1c1917;#fff;#fff;#1c1917" dur="6s" repeatCount="indefinite" keyTimes="0;0.8;0.85;0.99;1"/>b</text>
+</svg>
+<p style="text-align:center;font-size:0.85rem;color:#57534e;font-style:italic;margin:0.2rem 0">Order: s → a → c → d → e → (backtrack) → b. Notice b is visited LAST despite being at distance 1 from s.</p>
+    </div>
+
+    <!-- SSSP -->
+    <div class="topic-card">
+      <h2>10. Single-Source Shortest Paths</h2>
+
+      <h3>Bellman-Ford</h3>
+      <p>Works with negative edges. Detects negative cycles.</p>
+      <pre class="code">BELLMAN-FORD(G, w, s):
+  d[v] = ∞ for all v; d[s] = 0
+  for i = 1 to |V|-1:
+    for each (u,v) in E:
+      RELAX(u, v, w)
+  for each (u,v) in E:                # check for neg cycle
+    if d[u] + w(u,v) &lt; d[v]: return "neg cycle"
+  return d, π</pre>
+      <p><b>Time:</b> O(V·E). <b>Space:</b> O(V).</p>
+
+      <h3>Dijkstra</h3>
+      <p>Non-negative edges only.</p>
+      <pre class="code">DIJKSTRA(G, w, s):
+  d[v] = ∞ for all v; d[s] = 0
+  PQ = priority queue keyed by d
+  while PQ not empty:
+    u = EXTRACT-MIN(PQ)
+    for each (u,v) in E:
+      RELAX(u, v, w)                 # may decrease-key v in PQ</pre>
+
+      <h3>Complexity Depending on PQ</h3>
+      <table>
+        <thead><tr><th>PQ</th><th>Time</th></tr></thead>
+        <tbody>
+          <tr><td>Unsorted array</td><td class="bound">O(V² + E)</td></tr>
+          <tr><td>Binary heap</td><td class="bound">O((V+E) log V)</td></tr>
+          <tr><td>Fibonacci heap</td><td class="bound">O(V log V + E)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Why Dijkstra Fails on Negative Edges</h3>
+      <p>Once a vertex is extracted (settled), Dijkstra never reconsiders it. A negative edge from a later-extracted vertex could have provided a cheaper path back. Use Bellman-Ford instead.</p>
+
+      <h3>RELAX (the universal subroutine)</h3>
+      <pre class="code">RELAX(u, v, w):
+  if d[u] + w(u,v) &lt; d[v]:
+    d[v] = d[u] + w(u,v)
+    π[v] = u</pre>
+    
+      
+<h3>Animation: Dijkstra settles vertices by smallest d</h3>
+<svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" style="background:#fafaf9;border-radius:6px;padding:8px">
+  <defs><marker id="arrowDi" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1c1917"/></marker></defs>
+  <line x1="80" y1="100" x2="200" y2="50" stroke="#1c1917" stroke-width="2" marker-end="url(#arrowDi)"/>
+  <text x="120" y="65" font-family="-apple-system,sans-serif" font-size="11" font-weight="700">2</text>
+  <line x1="80" y1="100" x2="200" y2="150" stroke="#1c1917" stroke-width="2" marker-end="url(#arrowDi)"/>
+  <text x="120" y="145" font-family="-apple-system,sans-serif" font-size="11" font-weight="700">5</text>
+  <line x1="200" y1="50" x2="200" y2="150" stroke="#1c1917" stroke-width="2" marker-end="url(#arrowDi)"/>
+  <text x="210" y="100" font-family="-apple-system,sans-serif" font-size="11" font-weight="700">2</text>
+  <line x1="200" y1="150" x2="380" y2="100" stroke="#1c1917" stroke-width="2" marker-end="url(#arrowDi)"/>
+  <text x="290" y="135" font-family="-apple-system,sans-serif" font-size="11" font-weight="700">1</text>
+  <line x1="200" y1="50" x2="380" y2="100" stroke="#1c1917" stroke-width="2" marker-end="url(#arrowDi)"/>
+  <text x="290" y="65" font-family="-apple-system,sans-serif" font-size="11" font-weight="700">7</text>
+  <circle cx="80" cy="100" r="22" fill="#10b981" stroke="#1c1917" stroke-width="2.5"/>
+  <text x="80" y="100" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="16" fill="#fff">s</text>
+  <text x="80" y="135" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#047857">d=0</text>
+  <circle cx="200" cy="50" r="22" fill="#fff" stroke="#1c1917" stroke-width="2.5">
+    <animate attributeName="fill" values="#fff;#fff;#10b981;#10b981" dur="8s" repeatCount="indefinite" keyTimes="0;0.2;0.25;1"/></circle>
+  <text x="200" y="50" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="16">
+    <animate attributeName="fill" values="#1c1917;#1c1917;#fff;#fff" dur="8s" repeatCount="indefinite" keyTimes="0;0.2;0.25;1"/>a</text>
+  <text x="200" y="22" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#047857">
+    <animate attributeName="opacity" values="0;0;1;1" dur="8s" repeatCount="indefinite" keyTimes="0;0.2;0.25;1"/>d=2</text>
+  <circle cx="200" cy="150" r="22" fill="#fff" stroke="#1c1917" stroke-width="2.5">
+    <animate attributeName="fill" values="#fff;#fff;#10b981;#10b981" dur="8s" repeatCount="indefinite" keyTimes="0;0.45;0.5;1"/></circle>
+  <text x="200" y="150" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="16">
+    <animate attributeName="fill" values="#1c1917;#1c1917;#fff;#fff" dur="8s" repeatCount="indefinite" keyTimes="0;0.45;0.5;1"/>b</text>
+  <text x="200" y="185" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#047857">
+    <animate attributeName="opacity" values="0;0;1;1" dur="8s" repeatCount="indefinite" keyTimes="0;0.45;0.5;1"/>d=4</text>
+  <circle cx="380" cy="100" r="22" fill="#fff" stroke="#1c1917" stroke-width="2.5">
+    <animate attributeName="fill" values="#fff;#fff;#10b981;#10b981" dur="8s" repeatCount="indefinite" keyTimes="0;0.7;0.75;1"/></circle>
+  <text x="380" y="100" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="16">
+    <animate attributeName="fill" values="#1c1917;#1c1917;#fff;#fff" dur="8s" repeatCount="indefinite" keyTimes="0;0.7;0.75;1"/>c</text>
+  <text x="380" y="135" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" fill="#047857">
+    <animate attributeName="opacity" values="0;0;1;1" dur="8s" repeatCount="indefinite" keyTimes="0;0.7;0.75;1"/>d=5</text>
+</svg>
+<p style="text-align:center;font-size:0.85rem;color:#57534e;font-style:italic;margin:0.2rem 0">Settle order: s → a (d=2) → b (d=4 via a, not 5 directly!) → c (d=5).</p>
+    </div>
+
+    <!-- PQ / Heap -->
+    <div class="topic-card">
+      <h2>11. Priority Queues &amp; Binary Heaps</h2>
+
+      <h3>PQ ADT</h3>
+      <pre class="code">interface PQ[T]:
+  def empty?(self) -> bool?
+  def insert(self, priority: num?, value: T) -> NoneC
+  def remove_min(self) -> T</pre>
+
+      <h3>Three Implementations</h3>
+      <table>
+        <thead><tr><th></th><th>insert</th><th>remove_min</th></tr></thead>
+        <tbody>
+          <tr><td>Unsorted list</td><td class="bound">O(1)</td><td class="bound">O(n)</td></tr>
+          <tr><td>Sorted list</td><td class="bound">O(n)</td><td class="bound">O(1)</td></tr>
+          <tr><td>Binary heap</td><td class="bound">O(log n)</td><td class="bound">O(log n)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Binary Heap (min-heap)</h3>
+      <p>Complete binary tree, heap-ordered (parent ≤ children). Stored implicitly in array A:</p>
+      <ul>
+        <li>Root: A[0]</li>
+        <li>Children of i: A[2i+1] and A[2i+2]</li>
+        <li>Parent of i: A[(i-1)/2]</li>
+      </ul>
+
+      <h3>Insert (bubble up)</h3>
+      <pre class="code">INSERT(A, key):
+  A.append(key)
+  i = A.len() - 1
+  while i &gt; 0 and A[(i-1)/2] &gt; A[i]:
+    swap A[(i-1)/2], A[i]
+    i = (i-1)/2</pre>
+
+      <h3>Remove-min (sift down)</h3>
+      <pre class="code">REMOVE-MIN(A):
+  min = A[0]
+  A[0] = A[last]; A.pop()
+  i = 0
+  while true:
+    smallest = i; l = 2i+1; r = 2i+2
+    if l &lt; n and A[l] &lt; A[smallest]: smallest = l
+    if r &lt; n and A[r] &lt; A[smallest]: smallest = r
+    if smallest == i: break
+    swap A[i], A[smallest]; i = smallest
+  return min</pre>
+
+      <h3>BUILD-HEAP — O(n) not O(n log n)</h3>
+      <p>Sift down from index n/2 down to 0. Tight analysis: sum of heights bounded by n.</p>
+
+      <h3>Heapsort</h3>
+      <p>1. Build max-heap (O(n)). 2. Extract-max into end of array, repeat (n × O(log n)). Total O(n log n), in-place, not stable.</p>
+    
+      
+<h3>Animation: insert 1 (bubble up)</h3>
+<svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg" style="background:#fafaf9;border-radius:6px;padding:8px">
+  <line x1="240" y1="50" x2="140" y2="120" stroke="#a8a29e" stroke-width="2"/>
+  <line x1="240" y1="50" x2="340" y2="120" stroke="#a8a29e" stroke-width="2"/>
+  <line x1="140" y1="120" x2="80" y2="190" stroke="#a8a29e" stroke-width="2"/>
+  <line x1="140" y1="120" x2="200" y2="190" stroke="#a8a29e" stroke-width="2"/>
+  <circle cx="240" cy="50" r="24" fill="#fef3c7" stroke="#1c1917" stroke-width="2.5"/>
+  <text x="240" y="50" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="16">3</text>
+  <circle cx="140" cy="120" r="24" fill="#fef3c7" stroke="#1c1917" stroke-width="2.5"/>
+  <text x="140" y="120" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="16">5</text>
+  <circle cx="340" cy="120" r="24" fill="#fef3c7" stroke="#1c1917" stroke-width="2.5"/>
+  <text x="340" y="120" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="16">7</text>
+  <circle cx="80" cy="190" r="24" fill="#fef3c7" stroke="#1c1917" stroke-width="2.5"/>
+  <text x="80" y="190" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="16">8</text>
+  <circle cx="200" cy="190" r="24" fill="#fef3c7" stroke="#b91c1c" stroke-width="3"/>
+  <text x="200" y="190" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="16" fill="#b91c1c">1</text>
+  <path d="M 200 190 Q 230 130 240 70" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5,3">
+    <animate attributeName="opacity" values="0;1;1;0" dur="3s" repeatCount="indefinite"/></path>
+  <text x="240" y="240" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#b91c1c">Bubble up: 1 &lt; 5 → swap, then 1 &lt; 3 → swap. New root = 1.</text>
+</svg>
+    </div>
+
+    <!-- MST -->
+    <div class="topic-card">
+      <h2>12. Minimum Spanning Tree (Kruskal &amp; Prim)</h2>
+
+      <h3>Kruskal</h3>
+      <pre class="code">KRUSKAL(G, w):
+  T = empty
+  for each v: makeset(v)
+  sort edges by weight ascending
+  for each (u,v) in sorted order:
+    if find(u) != find(v):
+      T.add((u,v))
+      union(u, v)
+  return T</pre>
+      <p><b>Time:</b> O(E log E) = O(E log V). <b>DS used:</b> Union-Find.</p>
+
+      <h3>Prim</h3>
+      <pre class="code">PRIM(G, w, r):
+  key[v] = ∞ for all v; key[r] = 0
+  PQ = priority queue keyed by key
+  while PQ not empty:
+    u = EXTRACT-MIN(PQ)
+    for each (u,v) in E:
+      if v in PQ and w(u,v) &lt; key[v]:
+        key[v] = w(u,v); π[v] = u
+        DECREASE-KEY(PQ, v, key[v])</pre>
+      <p><b>Time:</b> O((V+E) log V) with binary heap.</p>
+
+      <h3>Cut Property (Why Both Are Correct)</h3>
+      <div class="key-fact">For any cut (S, V\S) of the graph, the lightest edge crossing the cut is in some MST. Both Kruskal and Prim repeatedly pick a lightest crossing edge of an appropriate cut.</div>
+
+      <h3>Cycle Property</h3>
+      <p>For any cycle, the heaviest edge in the cycle is NOT in any MST.</p>
+    </div>
+
+    <!-- BST -->
+    <div class="topic-card">
+      <h2>13. Binary Search Trees &amp; AVL Trees</h2>
+
+      <h3>BST Property</h3>
+      <p>For every node x: all keys in x.left &lt; x.key &lt; all keys in x.right.</p>
+
+      <h3>BST Operations</h3>
+      <pre class="code">SEARCH(x, k):
+  while x != NIL and k != x.key:
+    x = (k &lt; x.key) ? x.left : x.right
+  return x
+
+INSERT(T, z):
+  walk down comparing, attach z as leaf
+
+DELETE(T, z):
+  case 1: leaf — detach
+  case 2: one child — splice out
+  case 3: two children — replace key with successor's,
+          then delete successor (which has at most 1 child)</pre>
+
+      <h3>Complexity (Depends on Height)</h3>
+      <ul>
+        <li>Balanced: O(log n) per op</li>
+        <li>Worst case (degenerate): O(n) per op</li>
+      </ul>
+
+      <h3>AVL Tree</h3>
+      <p>BST that auto-balances: balance-factor(x) = height(left) − height(right) ∈ {-1, 0, +1} for every x. Maintained via rotations after insert/delete.</p>
+
+      <h3>Four Rotation Cases</h3>
+      <ul>
+        <li><b>L-L</b> (left-left heavy): single right rotation on root</li>
+        <li><b>R-R</b> (right-right heavy): single left rotation on root</li>
+        <li><b>L-R</b>: rotate-left on left-child, then rotate-right on root</li>
+        <li><b>R-L</b>: rotate-right on right-child, then rotate-left on root</li>
+      </ul>
+    
+      
+<h3>Animation: BST insert 35 — walk left/right</h3>
+<svg viewBox="0 0 500 230" xmlns="http://www.w3.org/2000/svg" style="background:#fafaf9;border-radius:6px;padding:8px">
+  <line x1="250" y1="50" x2="160" y2="120" stroke="#1c1917" stroke-width="2">
+    <animate attributeName="stroke" values="#1c1917;#b91c1c;#b91c1c" dur="6s" repeatCount="indefinite" keyTimes="0;0.25;1"/>
+    <animate attributeName="stroke-width" values="2;4;4" dur="6s" repeatCount="indefinite" keyTimes="0;0.25;1"/></line>
+  <line x1="250" y1="50" x2="340" y2="120" stroke="#1c1917" stroke-width="2"/>
+  <line x1="160" y1="120" x2="100" y2="190" stroke="#1c1917" stroke-width="2"/>
+  <line x1="160" y1="120" x2="220" y2="190" stroke="#1c1917" stroke-width="2">
+    <animate attributeName="stroke" values="#1c1917;#1c1917;#b91c1c;#b91c1c" dur="6s" repeatCount="indefinite" keyTimes="0;0.45;0.5;1"/>
+    <animate attributeName="stroke-width" values="2;2;4;4" dur="6s" repeatCount="indefinite" keyTimes="0;0.45;0.5;1"/></line>
+  <line x1="340" y1="120" x2="280" y2="190" stroke="#1c1917" stroke-width="2"/>
+  <line x1="340" y1="120" x2="400" y2="190" stroke="#1c1917" stroke-width="2"/>
+  <circle cx="250" cy="50" r="22" fill="#fef3c7" stroke="#1c1917" stroke-width="2.5"/>
+  <text x="250" y="50" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="14">50</text>
+  <circle cx="160" cy="120" r="22" fill="#fef3c7" stroke="#1c1917" stroke-width="2.5"/>
+  <text x="160" y="120" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="14">30</text>
+  <circle cx="340" cy="120" r="22" fill="#fef3c7" stroke="#1c1917" stroke-width="2.5"/>
+  <text x="340" y="120" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="14">70</text>
+  <circle cx="100" cy="190" r="22" fill="#fef3c7" stroke="#1c1917" stroke-width="2.5"/>
+  <text x="100" y="190" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="14">20</text>
+  <circle cx="220" cy="190" r="22" fill="#fef3c7" stroke="#1c1917" stroke-width="2.5"/>
+  <text x="220" y="190" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="14">40</text>
+  <circle cx="280" cy="190" r="22" fill="#fef3c7" stroke="#1c1917" stroke-width="2.5"/>
+  <text x="280" y="190" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="14">60</text>
+  <circle cx="400" cy="190" r="22" fill="#fef3c7" stroke="#1c1917" stroke-width="2.5"/>
+  <text x="400" y="190" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="14">80</text>
+  <g><animate attributeName="opacity" values="0;0;0;0;1;1" dur="6s" repeatCount="indefinite" keyTimes="0;0.6;0.7;0.75;0.8;1"/>
+    <circle cx="220" cy="225" r="14" fill="#10b981" stroke="#1c1917" stroke-width="2"/>
+    <line x1="220" y1="212" x2="220" y2="200" stroke="#10b981" stroke-width="2"/>
+    <text x="220" y="225" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="11" fill="#fff">35</text></g>
+</svg>
+<h3>Visual: AVL R-R rotation</h3>
+<svg viewBox="0 0 540 200" xmlns="http://www.w3.org/2000/svg" style="background:#fafaf9;border-radius:6px;padding:8px">
+  <text x="120" y="20" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#b91c1c">BEFORE — bf=−2 (imbalance)</text>
+  <line x1="120" y1="50" x2="120" y2="100" stroke="#1c1917" stroke-width="2"/>
+  <line x1="120" y1="100" x2="120" y2="150" stroke="#1c1917" stroke-width="2"/>
+  <circle cx="120" cy="50" r="22" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="120" y="50" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="14">10</text>
+  <circle cx="120" cy="100" r="22" fill="#fef3c7" stroke="#1c1917" stroke-width="2"/>
+  <text x="120" y="100" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="14">20</text>
+  <circle cx="120" cy="150" r="22" fill="#fef3c7" stroke="#1c1917" stroke-width="2"/>
+  <text x="120" y="150" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="14">30</text>
+  <text x="270" y="100" font-family="-apple-system,sans-serif" font-size="20" fill="#312e81">→</text>
+  <text x="270" y="125" font-family="-apple-system,sans-serif" font-size="11" fill="#312e81" font-weight="700">rotate-left(10)</text>
+  <text x="420" y="20" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#047857">AFTER — all bf = 0 ✓</text>
+  <line x1="420" y1="65" x2="380" y2="115" stroke="#1c1917" stroke-width="2"/>
+  <line x1="420" y1="65" x2="460" y2="115" stroke="#1c1917" stroke-width="2"/>
+  <circle cx="420" cy="65" r="22" fill="#d1fae5" stroke="#047857" stroke-width="3"/>
+  <text x="420" y="65" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="14">20</text>
+  <circle cx="380" cy="115" r="22" fill="#fef3c7" stroke="#1c1917" stroke-width="2"/>
+  <text x="380" y="115" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="14">10</text>
+  <circle cx="460" cy="115" r="22" fill="#fef3c7" stroke="#1c1917" stroke-width="2"/>
+  <text x="460" y="115" text-anchor="middle" dy=".35em" font-family="Georgia" font-weight="bold" font-size="14">30</text>
+</svg>
+    </div>
+
+    <!-- Amortized -->
+    <div class="topic-card">
+      <h2>14. Amortized Analysis</h2>
+
+      <h3>The Key Idea</h3>
+      <div class="key-fact">An operation's <b>amortized cost</b> averages its cost over a sequence of operations. Some operations are expensive but happen rarely; others are cheap and frequent. The amortized cost smooths this out.</div>
+
+      <h3>Three Methods</h3>
+      <ol>
+        <li><b>Aggregate:</b> sum total cost of n operations, divide by n</li>
+        <li><b>Accounting:</b> charge each operation a "credit"; expensive ops draw on credit saved by cheap ops</li>
+        <li><b>Potential:</b> assign a potential function Φ to data structure state; amortized cost = real cost + ΔΦ</li>
+      </ol>
+
+      <h3>Dynamic Array — Amortized O(1) Push</h3>
+      <p>Doubling strategy: when full, allocate 2× capacity, copy. Most pushes O(1); occasional O(n). Aggregate analysis: n pushes total = O(n) work, so O(1) per push amortized.</p>
+
+      <h3>Banker's Queue (two stacks)</h3>
+      <p>enqueue → push to back stack: O(1). dequeue → if front empty, transfer all from back: O(n) but only after n enqueues; amortized O(1).</p>
+
+      <h3>Union-Find with Path Compression</h3>
+      <p>m operations on n elements = O(m·α(n)) where α is inverse Ackermann (essentially constant).</p>
+    
+      
+<h3>Visual: dynamic array doubling — most pushes are O(1)</h3>
+<svg viewBox="0 0 540 220" xmlns="http://www.w3.org/2000/svg" style="background:#fafaf9;border-radius:6px;padding:8px">
+  <text x="20" y="25" font-family="-apple-system,sans-serif" font-weight="700" font-size="13" fill="#312e81">Push history (capacity grows by doubling):</text>
+  <text x="20" y="50" font-family="-apple-system,sans-serif" font-size="11">size:</text>
+  <text x="20" y="105" font-family="-apple-system,sans-serif" font-size="11">cap:</text>
+  <text x="20" y="155" font-family="-apple-system,sans-serif" font-size="11">cost:</text>
+  <g font-family="-apple-system,sans-serif" font-size="11" font-weight="700">
+    <rect x="60" y="35" width="22" height="22" fill="#fef3c7" stroke="#1c1917"/><text x="71" y="50" text-anchor="middle">1</text>
+    <rect x="85" y="35" width="22" height="22" fill="#fef3c7" stroke="#1c1917"/><text x="96" y="50" text-anchor="middle">2</text>
+    <rect x="110" y="35" width="22" height="22" fill="#fef3c7" stroke="#1c1917"/><text x="121" y="50" text-anchor="middle">3</text>
+    <rect x="135" y="35" width="22" height="22" fill="#fef3c7" stroke="#1c1917"/><text x="146" y="50" text-anchor="middle">4</text>
+    <rect x="160" y="35" width="22" height="22" fill="#fef3c7" stroke="#1c1917"/><text x="171" y="50" text-anchor="middle">5</text>
+    <rect x="185" y="35" width="22" height="22" fill="#fef3c7" stroke="#1c1917"/><text x="196" y="50" text-anchor="middle">6</text>
+    <rect x="210" y="35" width="22" height="22" fill="#fef3c7" stroke="#1c1917"/><text x="221" y="50" text-anchor="middle">7</text>
+    <rect x="235" y="35" width="22" height="22" fill="#fef3c7" stroke="#1c1917"/><text x="246" y="50" text-anchor="middle">8</text>
+    <rect x="260" y="35" width="22" height="22" fill="#fef3c7" stroke="#1c1917"/><text x="271" y="50" text-anchor="middle">9</text>
+    <text x="71" y="105" text-anchor="middle">1</text>
+    <text x="96" y="105" text-anchor="middle">2</text>
+    <text x="121" y="105" text-anchor="middle">4</text>
+    <text x="146" y="105" text-anchor="middle">4</text>
+    <text x="171" y="105" text-anchor="middle">8</text>
+    <text x="196" y="105" text-anchor="middle">8</text>
+    <text x="221" y="105" text-anchor="middle">8</text>
+    <text x="246" y="105" text-anchor="middle">8</text>
+    <text x="271" y="105" text-anchor="middle">16</text>
+    <rect x="60" y="135" width="22" height="22" fill="#fee2e2" stroke="#b91c1c"/><text x="71" y="150" text-anchor="middle" fill="#b91c1c">1</text>
+    <rect x="85" y="135" width="22" height="22" fill="#fee2e2" stroke="#b91c1c"/><text x="96" y="150" text-anchor="middle" fill="#b91c1c">2</text>
+    <rect x="110" y="135" width="22" height="22" fill="#fee2e2" stroke="#b91c1c"/><text x="121" y="150" text-anchor="middle" fill="#b91c1c">3</text>
+    <text x="146" y="150" text-anchor="middle" fill="#047857">1</text>
+    <rect x="160" y="135" width="22" height="22" fill="#fee2e2" stroke="#b91c1c"/><text x="171" y="150" text-anchor="middle" fill="#b91c1c">5</text>
+    <text x="196" y="150" text-anchor="middle" fill="#047857">1</text>
+    <text x="221" y="150" text-anchor="middle" fill="#047857">1</text>
+    <text x="246" y="150" text-anchor="middle" fill="#047857">1</text>
+    <rect x="260" y="135" width="22" height="22" fill="#fee2e2" stroke="#b91c1c"/><text x="271" y="150" text-anchor="middle" fill="#b91c1c">9</text>
+  </g>
+  <text x="20" y="195" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" fill="#047857">Most pushes O(1) (green).</text>
+  <text x="220" y="195" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" fill="#b91c1c">Doublings (red) are expensive but rare.</text>
+  <text x="20" y="212" font-family="-apple-system,sans-serif" font-size="11">Total work for n pushes &lt; 3n. Amortized O(1) per push.</text>
+</svg>
+    </div>
+
+    <!-- Probabilistic -->
+    <div class="topic-card">
+      <h2>15. Probabilistic Data Structures (Bloom Filter)</h2>
+
+      <h3>Bloom Filter</h3>
+      <p>A space-efficient set with: definitely-not membership tests, but possibly false positives. Uses k hash functions and a bit array of m bits.</p>
+
+      <h3>Operations</h3>
+      <pre class="code">INSERT(x):
+  for i in 1..k: A[h_i(x) mod m] = 1
+
+QUERY(x):
+  for i in 1..k:
+    if A[h_i(x) mod m] == 0: return "definitely not in set"
+  return "possibly in set"</pre>
+
+      <h3>False Positive Rate</h3>
+      <p>For n inserts, m bits, k hash functions: P(false pos) ≈ (1 − e^(−kn/m))^k. Optimal k = (m/n) ln 2.</p>
+
+      <h3>Use Cases</h3>
+      <p>URL blacklists in browsers, dictionary spell-check pre-filtering, distributed cache lookups.</p>
+    </div>
+
+  </section>
+
+
+  <!-- ====================== HOW PROF GRADES ====================== -->
+  <section class="panel" id="panel-grading">
+
+    <div class="topic-card">
+      <h2>How your professor grades</h2>
+      <p>Pattern observed across the exam style your professor uses:</p>
+
+      <h3>Structure</h3>
+      <ul>
+        <li><b>5-6 questions</b> per exam, 50-58 points total.</li>
+        <li>Each question has <b>2-4 sub-parts</b> labeled Q1.1, Q1.2, etc.</li>
+        <li>Sub-parts are worth <b>2-15 points</b>.</li>
+        <li>Topics rotate but always include: ADT contracts, laws/representations, complexity (recurrence + closed form), graph algorithm trace, sorting twist.</li>
+      </ul>
+
+      <h3>Two grading modes</h3>
+      <ul>
+        <li><b>Negative scoring (rubric):</b> "−2 pts wrong; −1 pt half-right; −0 pts correct." Used on contract/laws questions where you're either right or you aren't.</li>
+        <li><b>Additive scoring (criteria):</b> "+1 pt correct distance; +1 pt correct π; +2 pts correct discovery order." Used on multi-part trace and recurrence questions.</li>
+      </ul>
+
+      <h3>What earns 0</h3>
+      <ul>
+        <li>Empty / blank</li>
+        <li>"Generic content-related prose that doesn't answer the question"</li>
+        <li>"Definitionally false, you gave no such algorithm" — i.e., your earlier part was wrong, can't grade later parts</li>
+        <li>"O(n-1) isn't even a thing" — bad O notation</li>
+      </ul>
+
+      <h3>What earns partial</h3>
+      <ul>
+        <li>"Right idea but order wrong"</li>
+        <li>"Earnest effort at something" (1 pt)</li>
+        <li>"Algorithm explanation, missing graph search alg from class" or vice versa</li>
+        <li>"Half credit; should be a generic instance"</li>
+      </ul>
+
+      <h3>What earns full marks</h3>
+      <ul>
+        <li>Exactly the right structural form (e.g., uses BFS/DFS by name when relevant)</li>
+        <li>Correct invariant, with explanation</li>
+        <li>Full pseudocode AND complexity AND justification (when all three are asked)</li>
+        <li>Generic instance (not just one example) when a "law" is requested</li>
+      </ul>
+    </div>
+
+    <div class="topic-card">
+      <h2>Predicted Final Exam Pattern</h2>
+      <p>Based on the exam style, expect:</p>
+      <ul>
+        <li><b>Q1: Contracts/return types</b> (warm-up, 4-8 pts)</li>
+        <li><b>Q2: ADT laws + obstruction</b> ("explain why X doesn't work in O(1)", 8-10 pts)</li>
+        <li><b>Q3: Composite ADT representation</b> ("dict of queues", "stack with search", "queue from stacks") — invariant + ops + complexity (10-16 pts)</li>
+        <li><b>Q4: Graph algorithm trace</b> (BFS or DFS on a given graph; produce table of d[], π[], discovery order) (8 pts)</li>
+        <li><b>Q5: Recurrence + closed form + tightest bound</b> (8-15 pts) — almost guaranteed</li>
+        <li><b>Q6 (sometimes):</b> Application question (labelled digraph, sorting twist) (4-15 pts)</li>
+      </ul>
+
+      <div class="key-fact">If you have only 2 hours to study, prioritize: <b>(1)</b> Q5 (recurrences) — guaranteed; <b>(2)</b> Q3 (composite ADTs with invariants); <b>(3)</b> Q4 (BFS trace).</div>
+
+      <h2>Top tips for getting more points</h2>
+      <ol>
+        <li><b>Always state a generic law, not a specific instance.</b> "stack.push(x).pop() ⇒ x" beats "push 5 then pop returns 5".</li>
+        <li><b>For representations, draw the picture AND state the invariant in one sentence.</b> The invariant is what gets you 2 of the 4 representation points.</li>
+        <li><b>For BFS/DFS, always produce a table</b> with columns: vertex, d[v], π[v], discovery order. Even if uncertain about one column, fill the others.</li>
+        <li><b>For recurrences, show your work step by step.</b> Base case + recursive step gets you points even if your final closed form is wrong.</li>
+        <li><b>Use O(...), Ω(...), Θ(...) precisely.</b> O(...) is upper bound, Θ(...) is tight. For "tightest bound" questions, write Θ.</li>
+        <li><b>Never write "O(n−1)" or "O(2n)".</b> Drop constants.</li>
+        <li><b>Name the textbook algorithm</b> when you can ("by BFS we have..."). Earns more credit than describing it from scratch.</li>
+        <li><b>For "shortest sequence showing a mistake"</b>, give actual concrete operations: <code>q.put("a",1); q.put("a",2); q.get("a")</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ====================== MOCK EXAM 1 ====================== -->
+  <section class="panel" id="panel-mock1">
+    <div class="exam">
+      <div class="exam-header">
+        <h2>Mock Exam 1</h2>
+        <p class="meta">Following Exam 1 / Redo pattern. 58 points total. Allotted time: ~80 minutes.</p>
+        <p style="margin-top:0.5rem"><button class="toggle-all" onclick="toggleAllAnswers('mock1')">Reveal all answers</button></p>
+      </div>
+
+      <!-- Q1: Contracts -->
+      <div class="question">
+        <div class="question-header">
+          <h3>Question 1 — DSSL2 Contracts</h3>
+          <span class="pts">4 pts</span>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">1.1 Most specific return contracts <span class="sub-pts">2 pts</span></div>
+          <p>Give the tightest reasonable return type for each of these methods on a Hash Table:</p>
+          <pre class="code">def get(self, k): ...
+def put(self, k, v): ...
+def empty?(self): ...
+def del(self, k): ...</pre>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>Answer:</strong></p>
+            <pre>def get(self, k) -> OrC(V, NoneC):     # may return None if absent
+def put(self, k, v) -> NoneC:           # mutator, returns nothing
+def empty?(self) -> bool?:              # boolean
+def del(self, k) -> NoneC:              # mutator</pre>
+            <p class="rubric"><b>Rubric:</b> −0 pts correct; −1 pt half right (e.g., wrong on get); −2 pts mostly wrong / blank.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">1.2 Circle and fix the bad return contract <span class="sub-pts">2 pts</span></div>
+          <pre class="code">class TreeMap[K, V]:
+  def find_min(self) -> K            # returns smallest key
+  def find_max(self) -> K            # returns largest key
+  def predecessor(self, k: K) -> K   # returns key just smaller than k
+  def successor(self, k: K) -> K     # returns key just bigger than k</pre>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>Answer:</strong> All four are buggy when the tree is empty (find_min/find_max) or k is the extremum (predecessor of min, successor of max). Tightest fix:</p>
+            <pre>def find_min(self) -> OrC(K, NoneC):      # None when empty
+def find_max(self) -> OrC(K, NoneC):
+def predecessor(self, k: K) -> OrC(K, NoneC):  # None when k is min
+def successor(self, k: K) -> OrC(K, NoneC):    # None when k is max</pre>
+            <p class="rubric"><b>Rubric:</b> −0 pts correct; −1 pt found bug missed fix.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2: ADT laws -->
+      <div class="question">
+        <div class="question-header">
+          <h3>Question 2 — Searchable Stack</h3>
+          <span class="pts">10 pts</span>
+        </div>
+        <p>A "searchable stack" supports normal stack operations PLUS <code>contains(k) -> bool?</code> in O(1) expected time.</p>
+
+        <div class="subpart">
+          <div class="subpart-header">2.1 Write 2 generic laws for searchable stack <span class="sub-pts">4 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>Answer:</strong> Two correct generic laws:</p>
+            <pre>{} new_searchable_stack().contains?(k) ⇒ False {}
+
+{s.contains?(k) ⇒ true} s.push(x).contains?(k) ⇒ True {}
+# OR
+{} s.push(k).contains?(k) ⇒ True {}    # pushing k makes it contained</pre>
+            <p class="rubric"><b>Rubric:</b> +4 pts two correct generic laws; +2 pts half credit (one law right or specific instance not generic); +1 pt "I'll allow it" (questionable but in the ballpark); +0 pts wrong / blank.</p>
+            <p style="font-size:0.85rem;color:#7f1d1d"><b>Critical:</b> use generic instances (s, x, k), not specific values like "push 5".</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">2.2 Describe a representation that gets O(1) <code>contains</code> <span class="sub-pts">4 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>Answer:</strong> Maintain TWO parallel structures:</p>
+            <pre>class SearchableStack[T]:
+  let items: SinglyLinkedList[T]    # for stack ops (push/pop/top in O(1))
+  let counts: HashTable[T, nat?]    # for contains: maps value → count
+
+# push(x):    items.push(x);    counts[x] = (counts[x] or 0) + 1
+# pop():      x = items.pop();  counts[x] -= 1; if 0, del(x); return x
+# contains(k): return counts.get(k) is not None and counts[k] &gt; 0
+
+# Invariant: counts[k] == number of times k appears in items.
+#            (k in counts) iff (k appears at least once in items).</pre>
+            <p class="rubric"><b>Rubric:</b> +4 pts correct; +3 pts gestures at the idea of "avoiding searching"; +0 pts not close enough.</p>
+            <p style="font-size:0.85rem;color:#7f1d1d"><b>The trick:</b> the second structure (the count map) is what makes O(1) possible.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">2.3 Why is a Set not enough? <span class="sub-pts">2 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>Answer:</strong> A set tracks <i>presence</i> but not <i>count</i>. If you push 5 twice and pop once, the set still contains 5 — but it shouldn't unless 5 still appears in the stack. The duplicate-handling problem requires multiplicity. A counts map (or multiset) is needed.</p>
+            <p class="rubric"><b>Rubric:</b> +2 pts correct; +0 pts generic prose that doesn't address duplicate-handling.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3: Composite ADT -->
+      <div class="question">
+        <div class="question-header">
+          <h3>Question 3 — Queue using two stacks (Banker's queue)</h3>
+          <span class="pts">12 pts</span>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">3.1 Show by sketch how this works <span class="sub-pts">4 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>Answer (sketch + invariant):</strong></p>
+            <pre>front stack:   [c, b, a]   (top → bottom)
+back stack:    [d, e, f]   (top → bottom)
+queue order:   a, b, c, d, e, f   (a is front, f is back)
+
+enqueue(x):  back.push(x)              # always cheap
+dequeue():
+  if front is empty:
+    while not back.empty?:
+      front.push(back.pop())           # transfer everything reversed
+  return front.pop()
+
+# Invariant: the queue elements, from front to back, are exactly:
+#   front (top → bottom) followed by back (bottom → top).</pre>
+            <p class="rubric"><b>Rubric:</b> +1 pt correct invariant; +1 pt explains front and back meaning; +2 pts fully unambiguous.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">3.2 Expected running times <span class="sub-pts">3 pts</span></div>
+          <p>For each of: <code>enqueue</code>, <code>dequeue</code>, <code>empty?</code></p>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <pre>enqueue:   O(1)         # always
+dequeue:   O(1) amortized   # transfer cost amortized over many enqueues
+empty?:    O(1)         # both stacks are empty</pre>
+            <p class="rubric"><b>Rubric:</b> +1 pt each. <b>Important:</b> dequeue is O(n) worst case but O(1) amortized — say "amortized" explicitly. Don't write "O(n-1)" — that's not a valid bound.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">3.3 Shortest sequence forcing the worst-case dequeue <span class="sub-pts">5 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>Answer:</strong> n enqueues followed by 1 dequeue. The first dequeue must transfer all n items from back to front:</p>
+            <pre>q.enqueue(1)  # back = [1]
+q.enqueue(2)  # back = [2, 1]
+q.enqueue(3)  # back = [3, 2, 1]
+...
+q.enqueue(n)  # back = [n, ..., 1]
+q.dequeue()   # front empty → transfer all → front = [1, 2, ..., n], pop 1
+              # cost: O(n)</pre>
+            <p>Subsequent dequeues are O(1) until front is drained, so the worst case happens exactly once per "round" of n enqueues — amortized O(1).</p>
+            <p class="rubric"><b>Rubric:</b> +3 pts identifies the n-enqueue-then-dequeue pattern; +2 pts correctly explains the amortization (work spread across n enqueues).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q4: BFS -->
+      <div class="question">
+        <div class="question-header">
+          <h3>Question 4 — BFS</h3>
+          <span class="pts">8 pts</span>
+        </div>
+        <p>Run BFS from vertex <b>s</b> on the following undirected graph. Adjacency list neighbors are visited in alphabetical order.</p>
+        <pre class="code">Adj[s] = [a, b]
+Adj[a] = [s, c]
+Adj[b] = [s, c, d]
+Adj[c] = [a, b, e]
+Adj[d] = [b, e]
+Adj[e] = [c, d]</pre>
+
+        <div class="subpart">
+          <div class="subpart-header">4.1 Discovery order and (d, π) table <span class="sub-pts">4 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>Discovery order:</strong> s, a, b, c, d, e</p>
+            <table>
+              <thead><tr><th>v</th><th>d[v]</th><th>π[v]</th></tr></thead>
+              <tbody>
+                <tr><td>s</td><td>0</td><td>NIL</td></tr>
+                <tr><td>a</td><td>1</td><td>s</td></tr>
+                <tr><td>b</td><td>1</td><td>s</td></tr>
+                <tr><td>c</td><td>2</td><td>a</td></tr>
+                <tr><td>d</td><td>2</td><td>b</td></tr>
+                <tr><td>e</td><td>3</td><td>c</td></tr>
+              </tbody>
+            </table>
+            <p class="rubric"><b>Rubric:</b> +1 pt mostly-correct discovery order; +1 pt correct distances; +2 pts correct π pointers.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">4.2 What changes if you re-order the adjacency lists? <span class="sub-pts">2 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>Answer:</strong> <b>Discovery order can change</b> (because we visit neighbors in a different order). <b>π[v] can change</b> (a different predecessor may discover v first). <b>d[v] does NOT change</b> — it's the true shortest hop count, which depends only on the graph, not on iteration order.</p>
+            <p class="rubric"><b>Rubric:</b> +2 pts correctly identifies discovery + π can change, d cannot, with explanation.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">4.3 State the queue-order fact about BFS <span class="sub-pts">2 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>Answer:</strong> The queue is FIFO. Vertices are dequeued in non-decreasing d order. Therefore, when v is first discovered, the path through π[v] is shortest — because no shorter path could have been built by an earlier dequeue.</p>
+            <p class="rubric"><b>Rubric:</b> +2 pts mentions FIFO + non-decreasing distance + therefore shortest.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q5: Recurrence -->
+      <div class="question">
+        <div class="question-header">
+          <h3>Question 5 — Time complexity: recurrence + closed form + bound</h3>
+          <span class="pts">15 pts</span>
+        </div>
+        <pre class="code">def f(n):
+  if n &lt;= 1: return 1
+  total = 0
+  for i in 0..n: total += 1            # O(n) work
+  return f(n // 2) + f(n // 2) + total</pre>
+
+        <div class="subpart">
+          <div class="subpart-header">5.1 Exact recurrence relation <span class="sub-pts">5 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <pre>T(1) = c1
+T(n) = 2·T(n/2) + n + c2     for n &gt; 1</pre>
+            <p class="rubric"><b>Rubric:</b> +2 pts correct base case; +2 pts correct recursive case (2T(n/2) + linear); +1 pt correct bounds delineation.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">5.2 Closed form solution <span class="sub-pts">5 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>Method:</strong> recursion-tree.</p>
+            <pre>Level 0: 1 problem of size n,    work = n
+Level 1: 2 problems of size n/2, work = 2·(n/2) = n
+Level 2: 4 problems of size n/4, work = 4·(n/4) = n
+...
+Level k: 2^k problems of size n/2^k, work = n
+There are log₂(n) levels (until size = 1).
+Total work: n · log₂(n) + base case work
+         ≈ n log n</pre>
+            <p>Closed form: T(n) = n log₂(n) + n   (the +n absorbs base cases).</p>
+            <p class="rubric"><b>Rubric:</b> +2 pts earnest effort at recursion tree or unrolling; +5 pts full correct solution.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">5.3 Tightest asymptotic bound <span class="sub-pts">5 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>Answer:</strong> T(n) = <b>Θ(n log n)</b>.</p>
+            <p>By Master Theorem: a=2, b=2, f(n) = n. log_b(a) = log₂(2) = 1, n^1 = n. f(n) = Θ(n^1) → Case 2 → T(n) = Θ(n log n).</p>
+            <p class="rubric"><b>Rubric:</b> +5 pts correct answer with right relation symbol; +1 pt correct answer to your closed form (even if 5.2 was wrong); +0 pts nothing close.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q6: Application -->
+      <div class="question">
+        <div class="question-header">
+          <h3>Question 6 — Sorting with a Twist</h3>
+          <span class="pts">9 pts</span>
+        </div>
+        <p>Suppose you have a list of records, each with two fields: <code>name</code> (string) and <code>age</code> (int). You need to sort by name primarily, breaking ties by age. Which sort would you use, and why?</p>
+
+        <div class="subpart">
+          <div class="subpart-header">6.1 Choose an algorithm <span class="sub-pts">3 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>Two valid approaches:</strong></p>
+            <ol>
+              <li><b>Stable sort with composite comparator:</b> Use mergesort with a comparator that returns name comparison first, then age tie-break. Stability isn't strictly needed since the comparator handles ties.</li>
+              <li><b>Sort twice with a stable sort:</b> First sort by age (secondary key), then by name (primary key). Because the second sort is stable, records with equal names stay in age order.</li>
+            </ol>
+            <p class="rubric"><b>Rubric:</b> +3 pts mergesort or radix-style two-pass; +1 pt names a sort but no justification.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">6.2 Justify the running time <span class="sub-pts">3 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>Answer:</strong> Both approaches: <b>O(n log n)</b>. Mergesort with composite comparator is one mergesort pass = O(n log n) (the comparator is O(1) per call).</p>
+            <p class="rubric"><b>Rubric:</b> +3 pts O(n log n) with justification; +1 pt right answer no work.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">6.3 Why not insertion sort? <span class="sub-pts">3 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>Answer:</strong> Insertion sort is O(n²) on average. For large n, it's significantly worse than O(n log n). Only acceptable when n is small (~20) or the input is nearly sorted (insertion sort is O(n) on already-sorted input).</p>
+            <p class="rubric"><b>Rubric:</b> +3 pts mentions O(n²) worst-case AND when insertion is OK.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====================== MOCK EXAM 2 ====================== -->
+  <section class="panel" id="panel-mock2">
+    <div class="exam">
+      <div class="exam-header">
+        <h2>Mock Exam 2</h2>
+        <p class="meta">Different topic mix — heaps, hash tables, DFS. 54 points total.</p>
+        <p style="margin-top:0.5rem"><button class="toggle-all" onclick="toggleAllAnswers('mock2')">Reveal all answers</button></p>
+      </div>
+
+      <!-- Q1: Hash table contracts -->
+      <div class="question">
+        <div class="question-header">
+          <h3>Question 1 — Hash Table Contracts</h3>
+          <span class="pts">5 pts</span>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">1.1 Most specific return contracts <span class="sub-pts">3 pts</span></div>
+          <pre class="code">class HashTable[K, V]:
+  def get(self, k): ...
+  def put(self, k, v): ...
+  def del(self, k): ...
+  def keys(self): ...      # all keys currently in the table
+  def len(self): ...</pre>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <pre>def get(self, k) -> OrC(V, NoneC):
+def put(self, k, v) -> NoneC:
+def del(self, k) -> NoneC:
+def keys(self) -> VecC[K]:           # or ListC[K]
+def len(self) -> nat?:               # non-negative integer</pre>
+            <p class="rubric"><b>Rubric:</b> 0.6 pts each; partial credit for half-right.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">1.2 Find the bug in this contract <span class="sub-pts">2 pts</span></div>
+          <pre class="code">def del(self, k: K) -> bool?     # returns whether k was present</pre>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>Bug:</strong> The contract is fine if the spec said it returns whether k was present, but most del operations are pure mutators returning <code>NoneC</code>. If the spec is silent, tighter is <code>NoneC</code>. If the spec says "returns True iff k existed," then <code>bool?</code> is correct. Read the spec carefully.</p>
+            <p class="rubric"><b>Rubric:</b> +2 pts identifies that the return type depends on whether del is intended as pure mutator or test-and-remove.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2: Heap laws and obstruction -->
+      <div class="question">
+        <div class="question-header">
+          <h3>Question 2 — Priority Queue: Laws and Obstruction</h3>
+          <span class="pts">10 pts</span>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">2.1 Write 2 generic laws for a min-priority-queue <span class="sub-pts">4 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <pre>{} new_pq().empty?() ⇒ True {}
+
+{∀i. p_i ≤ p_{i+1}} pq.remove_min() ⇒ e_0 {pq has e_1, ..., e_n now}
+
+# OR more concretely:
+{} pq.insert(p, x).remove_min() may return x or some other element with priority ≤ p {}</pre>
+            <p class="rubric"><b>Rubric:</b> +4 pts both laws correct, generic; +2 pts half (one law right or specific instance); +0 pts none correct.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">2.2 Explain the obstruction: why can't a sorted list give O(1) on both insert and remove_min? <span class="sub-pts">3 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>Answer:</strong> Sorted list gives O(1) on remove_min (just take the head) but O(n) on insert (must scan to find the right position to maintain order). Unsorted list flips this: O(1) insert, O(n) remove_min. There's no way to do both in O(1) with a flat list because inserting in the middle of a list requires either shifting elements (O(n)) or knowing the position (O(n) to find).</p>
+            <p>The fix: use a binary heap, which gets O(log n) on both — accepting a log factor in exchange for balance.</p>
+            <p class="rubric"><b>Rubric:</b> +3 pts identifies the trade-off and explains why no flat structure beats it.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">2.3 Describe a binary heap representation, state the invariant <span class="sub-pts">3 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>Representation:</strong> a flat array A. Index 0 is root. For node at index i: parent is at (i-1)/2, left child at 2i+1, right child at 2i+2.</p>
+            <p><strong>Invariant (min-heap property):</strong> for every i &gt; 0, A[(i-1)/2] ≤ A[i]. Equivalently: every parent is ≤ both its children. Plus: the array is "complete" (no gaps) — A[0..n-1] is filled, A[n..] is empty.</p>
+            <p class="rubric"><b>Rubric:</b> +2 pts correct rep w/ array + parent/child arithmetic; +1 pt correctly states the heap-order invariant.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3: Composite ADT -->
+      <div class="question">
+        <div class="question-header">
+          <h3>Question 3 — Dict-of-Lists ADT</h3>
+          <span class="pts">14 pts</span>
+        </div>
+        <p>Define an ADT "DictOfLists[K, V]" supporting:</p>
+        <pre class="code">add(k, v):  appends v to the list at key k
+get_all(k): returns the list at key k (or empty list if absent)
+del(k):     removes everything at key k</pre>
+
+        <div class="subpart">
+          <div class="subpart-header">3.1 Most specific return contracts <span class="sub-pts">3 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <pre>def add(self, k: K, v: V) -> NoneC
+def get_all(self, k: K) -> VecC[V]      # never None; empty list if absent
+def del(self, k: K) -> NoneC</pre>
+            <p class="rubric"><b>Rubric:</b> 1 pt each. Note: <code>get_all</code> returns an empty list (not None) when absent — that's the cleaner contract.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">3.2 Describe representation + state invariant <span class="sub-pts">5 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <pre>class DictOfLists[K, V]:
+  let store: HashTable[K, VecC[V]]   # key → list of values
+
+  def add(self, k, v):
+    let lst = self.store.get(k) or []
+    lst.append(v)
+    self.store.put(k, lst)
+
+  def get_all(self, k):
+    return self.store.get(k) or []
+
+  def del(self, k):
+    self.store.del(k)</pre>
+            <p><strong>Invariant:</strong> for every key k in <code>store</code>, <code>store.get(k)</code> is a non-empty list of values added at k (in insertion order). Keys with no values are absent from <code>store</code> (not stored as empty lists).</p>
+            <p class="rubric"><b>Rubric:</b> +2 pts correct rep yielding O(1) add/del expected; +2 pts correct invariant; +1 pt at least implements logical semantics.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">3.3 Worst-case running times <span class="sub-pts">4 pts</span></div>
+          <p>Express in terms of n (entries) and m (bucket count). What's the worst-case time of each op?</p>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <pre>add:      O(n) worst case (hash collisions all in one bucket, scan to find k)
+get_all:  O(n) worst case (same reasoning)
+del:      O(n) worst case
+space:    O(n + m)</pre>
+            <p>Expected times (with good hashing): O(1), O(1), O(1).</p>
+            <p class="rubric"><b>Rubric:</b> +1 pt each correct worst-case; +1 pt correct space.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">3.4 Shortest sequence demonstrating a subtle bug <span class="sub-pts">2 pts</span></div>
+          <p>Suppose <code>add</code> uses <code>self.store.get(k)</code> directly without the <code>or []</code> defaults. What concrete sequence breaks?</p>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <pre>d = DictOfLists()
+d.add("x", 1)        # store.get("x") returns None → can't .append on None → CRASH</pre>
+            <p>The first add to a fresh key fails because <code>get</code> returns None, not an empty list. The fix: <code>or []</code> or check explicitly.</p>
+            <p class="rubric"><b>Rubric:</b> +2 pts concrete sequence + describes the crash mode.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q4: DFS edge classification -->
+      <div class="question">
+        <div class="question-header">
+          <h3>Question 4 — DFS Edge Classification</h3>
+          <span class="pts">10 pts</span>
+        </div>
+        <p>Run DFS from vertex <b>1</b> on this directed graph. Adjacency lists in numerical order. Show: discovery time d[v], finish time f[v], and edge classification.</p>
+        <pre class="code">Adj[1] = [2, 4]
+Adj[2] = [3, 5]
+Adj[3] = [1]
+Adj[4] = [5]
+Adj[5] = [3]</pre>
+
+        <div class="subpart">
+          <div class="subpart-header">4.1 Discovery and finish times <span class="sub-pts">4 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <table>
+              <thead><tr><th>v</th><th>d[v] (disc)</th><th>f[v] (fin)</th><th>π[v]</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>1</td><td>10</td><td>NIL</td></tr>
+                <tr><td>2</td><td>2</td><td>7</td><td>1</td></tr>
+                <tr><td>3</td><td>3</td><td>4</td><td>2</td></tr>
+                <tr><td>5</td><td>5</td><td>6</td><td>2</td></tr>
+                <tr><td>4</td><td>8</td><td>9</td><td>1</td></tr>
+              </tbody>
+            </table>
+            <p>Trace: visit 1 → 2 → 3 → (back to 1, finish 3) → 5 → (back to 2, finish 5) → finish 2 → 4 → (5 already black, finish 4) → finish 1.</p>
+            <p class="rubric"><b>Rubric:</b> +1 pt correct disc; +1 pt correct fin; +1 pt correct π; +1 pt overall coherent.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">4.2 Classify each edge <span class="sub-pts">4 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <table>
+              <thead><tr><th>edge</th><th>type</th><th>why</th></tr></thead>
+              <tbody>
+                <tr><td>1→2</td><td>tree</td><td>2 white when traversed</td></tr>
+                <tr><td>2→3</td><td>tree</td><td>3 white when traversed</td></tr>
+                <tr><td>3→1</td><td>back</td><td>1 still gray (on stack)</td></tr>
+                <tr><td>2→5</td><td>tree</td><td>5 white when traversed</td></tr>
+                <tr><td>5→3</td><td>cross</td><td>3 black, d[3]&lt;d[5]</td></tr>
+                <tr><td>1→4</td><td>tree</td><td>4 white when traversed</td></tr>
+                <tr><td>4→5</td><td>cross</td><td>5 black, d[5]&lt;d[4]</td></tr>
+              </tbody>
+            </table>
+            <p class="rubric"><b>Rubric:</b> 0.5-1 pt per correct edge classification.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">4.3 Does this graph have a cycle? Justify. <span class="sub-pts">2 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>Yes.</strong> Edge 3→1 is a back edge (it points to a GRAY ancestor on the recursion stack). Any back edge in DFS implies a cycle: in this case, 1 → 2 → 3 → 1.</p>
+            <p class="rubric"><b>Rubric:</b> +2 pts identifies the back edge AND names the cycle.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q5: Recurrence -->
+      <div class="question">
+        <div class="question-header">
+          <h3>Question 5 — Time complexity</h3>
+          <span class="pts">12 pts</span>
+        </div>
+        <pre class="code">def g(n):
+  if n &lt;= 1: return 1
+  for i in 0..n: pass         # O(n) work
+  return g(n - 1) + 1</pre>
+
+        <div class="subpart">
+          <div class="subpart-header">5.1 Recurrence relation <span class="sub-pts">4 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <pre>T(1) = c1
+T(n) = T(n-1) + n + c2     for n &gt; 1</pre>
+            <p class="rubric"><b>Rubric:</b> +2 pts base; +2 pts recursive case (one self-call on n-1, plus linear work).</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">5.2 Closed form <span class="sub-pts">4 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p>Unroll: T(n) = T(n-1) + n = T(n-2) + (n-1) + n = T(n-3) + (n-2) + (n-1) + n = ... = T(1) + 2 + 3 + ... + n = c1 + n(n+1)/2 − 1.</p>
+            <p>Closed form: <b>T(n) = n(n+1)/2 + O(1)</b>.</p>
+            <p class="rubric"><b>Rubric:</b> +4 pts correct; +2 pts recognized arithmetic series; +1 pt earnest effort.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">5.3 Tightest bound <span class="sub-pts">4 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>T(n) = Θ(n²).</strong> The dominant term in n(n+1)/2 = (n² + n)/2 is the n²/2.</p>
+            <p class="rubric"><b>Rubric:</b> +4 pts correct Θ(n²); +1 pt correct answer to your closed form.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q6: Application -->
+      <div class="question">
+        <div class="question-header">
+          <h3>Question 6 — SSSP variant</h3>
+          <span class="pts">3 pts</span>
+        </div>
+        <p>You have a road network where some roads are free (weight 0) and others cost $5. Source s, target t. Which shortest-path algorithm should you use? Why?</p>
+        <button class="toggle-answer">Show answer</button>
+        <div class="answer">
+          <p><strong>Answer:</strong> <b>Dijkstra</b> works (all weights non-negative). Bellman-Ford would also work but is slower (O(V·E) vs O((V+E) log V)). Both BFS and 0-1 BFS would also work since there are only 2 weights — 0-1 BFS uses a deque and runs in O(V+E).</p>
+          <p>Best answer: <b>0-1 BFS</b> if you want the fastest possible — O(V+E). Otherwise Dijkstra.</p>
+          <p class="rubric"><b>Rubric:</b> +3 pts Dijkstra or 0-1 BFS with reasoning; +1 pt names a correct algorithm only.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====================== MOCK EXAM 3 ====================== -->
+  <section class="panel" id="panel-mock3">
+    <div class="exam">
+      <div class="exam-header">
+        <h2>Mock Exam 3 — Harder</h2>
+        <p class="meta">Trees, Dijkstra, harder recurrences. 56 points total.</p>
+        <p style="margin-top:0.5rem"><button class="toggle-all" onclick="toggleAllAnswers('mock3')">Reveal all answers</button></p>
+      </div>
+
+      <!-- Q1: Tree contracts -->
+      <div class="question">
+        <div class="question-header">
+          <h3>Question 1 — BST Contracts</h3>
+          <span class="pts">4 pts</span>
+        </div>
+        <p>Give the most specific reasonable return contracts:</p>
+        <pre class="code">class BST[K]:
+  def insert(self, k): ...
+  def contains(self, k): ...
+  def find_min(self): ...
+  def successor(self, k): ...    # smallest key &gt; k</pre>
+        <button class="toggle-answer">Show answer</button>
+        <div class="answer">
+          <pre>def insert(self, k: K) -> NoneC:
+def contains(self, k: K) -> bool?:
+def find_min(self) -> OrC(K, NoneC):    # None if empty
+def successor(self, k: K) -> OrC(K, NoneC):  # None if k is max</pre>
+          <p class="rubric"><b>Rubric:</b> 1 pt each.</p>
+        </div>
+      </div>
+
+      <!-- Q2: AVL invariant -->
+      <div class="question">
+        <div class="question-header">
+          <h3>Question 2 — AVL Tree: Invariant and Rotation</h3>
+          <span class="pts">10 pts</span>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">2.1 State the AVL invariant precisely <span class="sub-pts">3 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>For every node x in the tree:</strong></p>
+            <ol>
+              <li><b>BST property:</b> all keys in x.left &lt; x.key &lt; all keys in x.right.</li>
+              <li><b>Balance factor</b> bf(x) = height(x.left) − height(x.right) ∈ {−1, 0, +1}.</li>
+            </ol>
+            <p class="rubric"><b>Rubric:</b> +1 pt BST property; +2 pts AVL balance condition.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">2.2 Show a rotation: insert 30 into a tree with root=20, right child=25 <span class="sub-pts">4 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>Before insertion:</strong> 20 (root, bf=−1), right child 25 (bf=0). Balanced.</p>
+            <p><strong>Insert 30:</strong> attached as right child of 25. Now: 25 (bf=−1), 20 (bf=−2 — IMBALANCE).</p>
+            <p>This is an R-R case (right-heavy at root, insertion went into right's right subtree). Fix: <b>rotate-left at 20</b>.</p>
+            <pre>Before:               After rotate-left(20):
+    20                      25
+      \                    /  \
+      25                  20   30
+        \
+        30</pre>
+            <p>All balance factors are now 0.</p>
+            <p class="rubric"><b>Rubric:</b> +1 pt identifies imbalance; +1 pt names R-R case; +2 pts shows correct rotation result.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">2.3 Why does AVL guarantee O(log n) operations? <span class="sub-pts">3 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>Answer:</strong> Define N(h) as the minimum number of nodes in any AVL tree of height h. Recurrence: N(h) = 1 + N(h−1) + N(h−2). This is Fibonacci-like and grows like φ^h. So h ≤ log_φ(n) ≈ 1.44·log₂(n).</p>
+            <p>Operations cost O(h) (BST ops walk root-to-leaf), so they're O(log n).</p>
+            <p class="rubric"><b>Rubric:</b> +3 pts mentions Fibonacci-like recurrence and h = O(log n).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3: Hash table tombstones -->
+      <div class="question">
+        <div class="question-header">
+          <h3>Question 3 — Open Addressing Hash Table</h3>
+          <span class="pts">14 pts</span>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">3.1 Show by sketch how linear probing works <span class="sub-pts">5 pts</span></div>
+          <p>m=7, h(k)=k mod 7. Show the array after: put(10,"a"), put(17,"b"), put(3,"c"), put(24,"d").</p>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p>h(10) = 3 → A[3] = "a".<br>
+            h(17) = 3 → collision; probe A[4] empty → A[4] = "b".<br>
+            h(3) = 3 → collision; A[4] taken; A[5] empty → A[5] = "c".<br>
+            h(24) = 3 → A[3,4,5] taken; A[6] empty → A[6] = "d".</p>
+            <pre>Index: 0    1    2    3    4    5    6
+Value: NIL  NIL  NIL  a    b    c    d
+Hash:                 (h=3 cluster forms here)</pre>
+            <p>This is "primary clustering" — keys all hashing to one spot pile up.</p>
+            <p class="rubric"><b>Rubric:</b> +1 pt each correct slot; +1 pt notes the cluster.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">3.2 What goes wrong if you delete by setting A[3] = NIL? <span class="sub-pts">5 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>Bug:</strong> after del(10), if you do A[3] = NIL, then a lookup for 17 starts at h(17)=3, sees A[3]=NIL and stops — concluding 17 is absent. But 17 is at A[4]!</p>
+            <p><strong>Fix: tombstones.</strong> Mark A[3] with a special "DELETED" sentinel. Lookup treats tombstones as "occupied — keep probing." Insert treats them as "empty — can reuse."</p>
+            <pre>def del(k):
+  i = h(k)
+  while A[i] != NIL:
+    if A[i] == TOMBSTONE: i = (i+1) % m; continue
+    if A[i].key == k:
+      A[i] = TOMBSTONE; return
+    i = (i+1) % m</pre>
+            <p class="rubric"><b>Rubric:</b> +3 pts identifies the lookup-stops-too-early bug; +2 pts proposes tombstones with correct semantics.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">3.3 Worst-case running times <span class="sub-pts">4 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <pre>get:  O(n)   worst case (whole table is one cluster)
+put:  O(n)   worst case
+del:  O(n)   worst case</pre>
+            <p>Expected (with good hashing and α &lt; 0.75): O(1) amortized for all three.</p>
+            <p class="rubric"><b>Rubric:</b> +1 pt each + 1 pt for the expected-vs-worst distinction.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q4: Dijkstra trace -->
+      <div class="question">
+        <div class="question-header">
+          <h3>Question 4 — Dijkstra Trace</h3>
+          <span class="pts">10 pts</span>
+        </div>
+        <p>Run Dijkstra from <b>s</b> on this directed weighted graph.</p>
+        <pre class="code">Edges with weights:
+s → a (3), s → b (1)
+a → t (1)
+b → a (1), b → t (5)</pre>
+
+        <div class="subpart">
+          <div class="subpart-header">4.1 Settle order and final d-table <span class="sub-pts">5 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>Settle order:</strong> s (d=0) → b (d=1) → a (d=2 via b) → t (d=3 via a).</p>
+            <table>
+              <thead><tr><th>v</th><th>d[v]</th><th>π[v]</th></tr></thead>
+              <tbody>
+                <tr><td>s</td><td>0</td><td>NIL</td></tr>
+                <tr><td>a</td><td>2</td><td>b</td></tr>
+                <tr><td>b</td><td>1</td><td>s</td></tr>
+                <tr><td>t</td><td>3</td><td>a</td></tr>
+              </tbody>
+            </table>
+            <p><b>Note:</b> The direct edge s→a costs 3, but the path s→b→a costs 1+1=2 — so Dijkstra correctly picks the indirect route.</p>
+            <p class="rubric"><b>Rubric:</b> +2 pts correct settle order; +2 pts correct d values; +1 pt correct π values.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">4.2 What if we change b→a weight from 1 to −1? <span class="sub-pts">3 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>Dijkstra would give the wrong answer.</strong> When Dijkstra extracts b (d=1), it relaxes b→a giving d[a] = min(3, 1−1) = 0. But Dijkstra has already settled... wait, no — b is extracted before a in this case. Let me re-check.</p>
+            <p>Actually settle order: s, then b (d=1, smaller than d[a]=3). Relax b→a: d[a] = min(3, 1+(−1)) = 0. Then we extract a (d=0). Relax a→t: d[t] = min(d[t], 0+1) = 1.</p>
+            <p>This time Dijkstra got it right because the negative edge happened BEFORE its target was settled. But this is luck — in graphs where the negative edge points back to an already-settled vertex, Dijkstra fails. <b>Use Bellman-Ford for safety with negatives.</b></p>
+            <p class="rubric"><b>Rubric:</b> +3 pts identifies that Dijkstra MAY get the wrong answer with negative edges, even if this case happens to work.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">4.3 What's the running time of Dijkstra here, and what's the dominant operation? <span class="sub-pts">2 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>O((V + E) log V)</strong> with binary heap PQ. Dominant op: extract-min and decrease-key, each O(log V). Total: V extract-mins + at most E decrease-keys = (V + E) × O(log V).</p>
+            <p class="rubric"><b>Rubric:</b> +2 pts correct + names dominant operation.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q5: Master theorem application -->
+      <div class="question">
+        <div class="question-header">
+          <h3>Question 5 — Master Theorem</h3>
+          <span class="pts">15 pts</span>
+        </div>
+        <p>For each recurrence, identify a, b, f(n), and apply the Master Theorem to find Θ(T(n)).</p>
+
+        <div class="subpart">
+          <div class="subpart-header">5.1 T(n) = 4·T(n/2) + n <span class="sub-pts">5 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p>a=4, b=2, f(n)=n. log_b(a) = log₂(4) = 2. n^2 vs f(n)=n: f(n) = O(n^(2−ε)) for some ε &gt; 0 (e.g., ε=0.5). <b>Case 1</b> applies. T(n) = Θ(n^2).</p>
+            <p class="rubric"><b>Rubric:</b> +2 pts correct a, b, f; +3 pts correct case + answer.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">5.2 T(n) = 2·T(n/2) + n log n <span class="sub-pts">5 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p>a=2, b=2, f(n)=n log n. log_b(a) = 1. n^1 = n. f(n)/n = log n, which is between Θ(n^1) and Θ(n^(1+ε)) for any ε &gt; 0 — Master Theorem doesn't directly apply (this is the "case 2 extension").</p>
+            <p>Recursion-tree: at level k, work = (n/2^k) log(n/2^k) × 2^k = n log(n/2^k). Sum k=0..log n: n · sum (log n − k) = n · (log²n / 2). Answer: <b>T(n) = Θ(n log² n)</b>.</p>
+            <p class="rubric"><b>Rubric:</b> +2 pts identifies Master Theorem doesn't directly apply; +3 pts correct n log²n via recursion tree.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">5.3 T(n) = T(n/2) + 1 <span class="sub-pts">5 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p>a=1, b=2, f(n)=1 = n^0. log_b(a) = 0. n^0 = 1. f(n) = Θ(n^0). <b>Case 2</b>. T(n) = Θ(n^0 · log n) = <b>Θ(log n)</b>.</p>
+            <p>This is binary search: at each level, do 1 unit of work, halve the input. log n levels.</p>
+            <p class="rubric"><b>Rubric:</b> +2 pts correct identification; +3 pts answer.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q6: Cycle detection -->
+      <div class="question">
+        <div class="question-header">
+          <h3>Question 6 — Cycle detection</h3>
+          <span class="pts">3 pts</span>
+        </div>
+        <p>Given an arbitrary directed graph G, what's the fastest algorithm to determine whether G is acyclic (a DAG)? Justify the running time.</p>
+        <button class="toggle-answer">Show answer</button>
+        <div class="answer">
+          <p><strong>Algorithm:</strong> DFS, looking for back edges. The graph is acyclic iff DFS produces NO back edges.</p>
+          <p><strong>Running time:</strong> O(V+E) — standard DFS cost. We can stop as soon as we find one back edge.</p>
+          <p>Alternative: Kahn's algorithm (in-degree based topological sort). If the topological output has all V vertices, the graph is a DAG; otherwise some vertices are in a cycle. Also O(V+E).</p>
+          <p class="rubric"><b>Rubric:</b> +3 pts DFS-with-back-edges or Kahn's, with O(V+E) and a justification.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====================== MOCK EXAM 4 ====================== -->
+  <section class="panel" id="panel-mock4">
+    <div class="exam">
+      <div class="exam-header">
+        <h2>Mock Exam 4 — Final Practice</h2>
+        <p class="meta">MST, amortized, Bloom filter. 50 points total.</p>
+        <p style="margin-top:0.5rem"><button class="toggle-all" onclick="toggleAllAnswers('mock4')">Reveal all answers</button></p>
+      </div>
+
+      <!-- Q1: Stack/Queue contracts -->
+      <div class="question">
+        <div class="question-header">
+          <h3>Question 1 — Doubly-Linked List Contracts</h3>
+          <span class="pts">5 pts</span>
+        </div>
+        <pre class="code">class DLL[T]:
+  def add_first(self, x): ...
+  def add_last(self, x): ...
+  def remove_first(self): ...    # error if empty
+  def find(self, x): ...         # returns the node, or None
+  def insert_after(self, node, x): ...</pre>
+
+        <div class="subpart">
+          <div class="subpart-header">1.1 Most specific return contracts <span class="sub-pts">3 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <pre>def add_first(self, x: T) -> NoneC:
+def add_last(self, x: T) -> NoneC:
+def remove_first(self) -> T:                      # raises if empty (per spec)
+def find(self, x: T) -> OrC(Node?, NoneC):       # returns node or None
+def insert_after(self, node: Node?, x: T) -> NoneC:</pre>
+            <p class="rubric"><b>Rubric:</b> 0.6 pts each; partial for half-right.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">1.2 What's wrong with this proposed contract for find? <span class="sub-pts">2 pts</span></div>
+          <pre class="code">def find(self, x: T) -> bool?    # whether x is in the list</pre>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>Bug:</strong> if the spec for <code>insert_after</code> takes a <code>Node?</code>, returning <code>bool?</code> from <code>find</code> means callers can't get a node reference — they'd have to walk the list themselves. Returning <code>OrC(Node?, NoneC)</code> is strictly more useful.</p>
+            <p class="rubric"><b>Rubric:</b> +2 pts identifies that returning bool prevents callers from using insert_after.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2: Union-Find -->
+      <div class="question">
+        <div class="question-header">
+          <h3>Question 2 — Union-Find Laws and Representation</h3>
+          <span class="pts">10 pts</span>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">2.1 Write 2 generic laws <span class="sub-pts">4 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <pre>{} new_uf().find(x) ⇒ x {}                # singleton
+
+{uf.find(x) = uf.find(y)}    uf.union(x, y) ⇒ NoneC    {uf state unchanged}
+
+# OR
+{uf.find(x) ≠ uf.find(y)}    uf.union(x, y) ⇒ NoneC
+{uf.find(x) = uf.find(y) after}        # merge happened</pre>
+            <p class="rubric"><b>Rubric:</b> +4 pts two correct generic laws; +2 pts half.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">2.2 Describe representation, state invariant <span class="sub-pts">4 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <pre>class UnionFind[T]:
+  let parent: HashTable[T, T]   # x → its parent (or x itself if root)
+  let size:   HashTable[T, nat?]  # only meaningful at roots</pre>
+            <p><strong>Invariant:</strong> Following <code>parent</code> pointers from any element x reaches a root r (where parent[r] = r). Two elements are in the same set iff they reach the same root. <code>size[r]</code> is the number of elements in r's set.</p>
+            <p class="rubric"><b>Rubric:</b> +2 pts representation; +2 pts invariant about reaching roots.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">2.3 Why amortized α(n) instead of worst-case O(n)? <span class="sub-pts">2 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p>A single find with no compression yet performed could traverse a long path — worst case O(log n) with weighted union, O(n) without. Path compression flattens that path during the walk, so subsequent finds are fast. Cost is "saved up" across operations: m operations on n elements take O(m·α(n)) total time, where α is essentially constant.</p>
+            <p class="rubric"><b>Rubric:</b> +2 pts mentions path compression flattens, amortizes across operations.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3: Bloom filter -->
+      <div class="question">
+        <div class="question-header">
+          <h3>Question 3 — Bloom Filter</h3>
+          <span class="pts">10 pts</span>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">3.1 Most specific return contracts <span class="sub-pts">3 pts</span></div>
+          <pre class="code">class BloomFilter[T]:
+  def insert(self, x): ...
+  def query(self, x): ...      # returns "definitely not" or "maybe yes"
+  def del(self, x): ...        # ?</pre>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <pre>def insert(self, x: T) -> NoneC:
+def query(self, x: T) -> bool?:    # True = "maybe in set", False = "definitely not"
+def del(self, x: T) -> ???:        # TRICK: Bloom filters DO NOT SUPPORT delete!</pre>
+            <p>The "del" method is a trick question — standard Bloom filters can't safely delete. Answer "this method should not exist; deletion would cause false negatives because clearing bits might affect other keys' membership."</p>
+            <p class="rubric"><b>Rubric:</b> +1 pt insert; +1 pt query; +1 pt explains why del shouldn't exist.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">3.2 Why doesn't query give "definitely yes"? <span class="sub-pts">3 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p>Bloom filters store membership using k bit positions per key. When querying x, all k of its bits might be set — but they could have been set by OTHER keys whose hashes happened to overlap with x's. So "all bits set" means "x might be in the set, OR multiple other keys' bits collectively cover x's positions." We can't distinguish.</p>
+            <p>Conversely, "any bit not set" means x was definitely never inserted (its insert would have set all k of its bits).</p>
+            <p class="rubric"><b>Rubric:</b> +3 pts explains the false-positive mechanism with k hash bits.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">3.3 Optimal k for n inserts and m bits <span class="sub-pts">2 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>k = (m/n) ln 2 ≈ 0.7 · m/n.</strong> Derived by minimizing the false-positive probability formula (1 − e^(−kn/m))^k with respect to k.</p>
+            <p class="rubric"><b>Rubric:</b> +2 pts correct formula or close.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">3.4 Use case where false positives are acceptable <span class="sub-pts">2 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p>Browser malicious-URL filter (Firefox does this). False positive → ask the central server for confirmation (a few extra round trips, no harm done). Saves storing the entire blacklist locally. Other examples: spell-check pre-filter, distributed cache pre-screen.</p>
+            <p class="rubric"><b>Rubric:</b> +2 pts plausible use case + explains why FP is OK.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q4: MST application -->
+      <div class="question">
+        <div class="question-header">
+          <h3>Question 4 — Kruskal vs Prim</h3>
+          <span class="pts">10 pts</span>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">4.1 State the Cut Property <span class="sub-pts">3 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>Cut Property:</strong> For any cut (S, V\S) of the graph, the minimum-weight edge crossing the cut is in some MST. Both Kruskal and Prim work by repeatedly finding such a minimum-crossing edge and adding it to T.</p>
+            <p class="rubric"><b>Rubric:</b> +3 pts correctly stated.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">4.2 Trace Kruskal on this graph <span class="sub-pts">5 pts</span></div>
+          <p>Vertices a, b, c, d, e. Edges (sorted by weight): (a,b)=1, (b,c)=2, (d,e)=3, (a,c)=4, (c,d)=5, (b,d)=6.</p>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <pre>Initial: makeset(a), makeset(b), makeset(c), makeset(d), makeset(e). T = {}.
+Process (a,b,1): find(a)≠find(b). Add. union → {a,b}. T = {(a,b)}.
+Process (b,c,2): find(b)=a, find(c)=c. Add. union → {a,b,c}. T grows.
+Process (d,e,3): different sets. Add. union → {a,b,c}, {d,e}. T grows.
+Process (a,c,4): find(a)=find(c) — SAME SET. Skip (cycle).
+Process (c,d,5): different. Add. union → {a,b,c,d,e}. T grows.
+Process (b,d,6): same set. Skip.
+MST: {(a,b,1), (b,c,2), (d,e,3), (c,d,5)}. Total weight = 11.</pre>
+            <p class="rubric"><b>Rubric:</b> +1 pt per correct add/skip decision; +1 pt correct total weight.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">4.3 When is Prim faster than Kruskal? <span class="sub-pts">2 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>Dense graphs.</strong> Prim with an unsorted-array PQ is O(V²). Kruskal is O(E log E) = O(V² log V) when E ≈ V². So Prim wins on dense graphs. On sparse graphs (E ≈ V), Kruskal at O(E log V) ties with binary-heap Prim.</p>
+            <p class="rubric"><b>Rubric:</b> +2 pts identifies dense graphs and gives complexities.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q5: Amortized -->
+      <div class="question">
+        <div class="question-header">
+          <h3>Question 5 — Amortized Analysis</h3>
+          <span class="pts">10 pts</span>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">5.1 Show that n push_back operations on a dynamic array (doubling strategy) take O(n) total <span class="sub-pts">5 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>Aggregate analysis:</strong> Cheap pushes are O(1) each. Expensive pushes (where capacity doubles) are O(c) where c is current capacity.</p>
+            <p>Capacity values during n pushes: 1, 2, 4, 8, ..., the largest ≤ n. Total cost of all doublings: 1 + 2 + 4 + ... + n/2 + n &lt; 2n.</p>
+            <p>Plus n cheap insertions: 1 each = n.</p>
+            <p>Total: &lt; 3n = O(n). So amortized cost per push is O(n)/n = O(1).</p>
+            <p class="rubric"><b>Rubric:</b> +2 pts identifies geometric sum of doubling costs; +3 pts gets to O(n) total.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">5.2 Why does doubling matter? Why not grow by +1 each time? <span class="sub-pts">3 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p>Growing by +1 means every push is O(n) (you reallocate every time). n pushes total: 1 + 2 + 3 + ... + n = O(n²). Amortized O(n) per push — terrible.</p>
+            <p>Doubling spreads the reallocation cost across many cheap pushes: each reallocation of size c is "paid for" by c subsequent cheap pushes.</p>
+            <p>Even +1000 each time fails — n pushes still cost O(n²/1000) = O(n²). Only multiplicative growth (1.5×, 2×, etc.) gives amortized O(1).</p>
+            <p class="rubric"><b>Rubric:</b> +3 pts shows +1 gives O(n²) and explains why multiplicative is needed.</p>
+          </div>
+        </div>
+
+        <div class="subpart">
+          <div class="subpart-header">5.3 Amortized cost of dequeue in the banker's queue? <span class="sub-pts">2 pts</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer">
+            <p><strong>O(1) amortized.</strong> Worst case for one dequeue is O(n) (transfer all of back stack to front). But each enqueue charges 1 unit of "credit" that pays for the eventual transfer. So average over all operations is O(1).</p>
+            <p class="rubric"><b>Rubric:</b> +2 pts O(1) amortized + brief justification.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q6: Choose the right algorithm -->
+      <div class="question">
+        <div class="question-header">
+          <h3>Question 6 — Choose the right algorithm</h3>
+          <span class="pts">5 pts</span>
+        </div>
+
+        <p>For each problem, name the best-fit algorithm and briefly justify:</p>
+        <div class="subpart">
+          <div class="subpart-header">(a) Find shortest path in a maze (cells = vertices, walls remove edges) <span class="sub-pts">1 pt</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer"><p><b>BFS.</b> Maze cells are unweighted (each step = 1 unit), so BFS gives the minimum-step path.</p></div>
+        </div>
+        <div class="subpart">
+          <div class="subpart-header">(b) Detect a deadlock in a system of resource dependencies <span class="sub-pts">1 pt</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer"><p><b>DFS</b> looking for back edges. Deadlock = directed cycle in the resource-allocation graph.</p></div>
+        </div>
+        <div class="subpart">
+          <div class="subpart-header">(c) Determine the order to compile interdependent files <span class="sub-pts">1 pt</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer"><p><b>Topological sort</b> (DFS reverse-finish-time, or Kahn's). Each file is a vertex; "depends on" is a directed edge. Compile in topo order.</p></div>
+        </div>
+        <div class="subpart">
+          <div class="subpart-header">(d) Cheapest electrical wiring to connect all houses <span class="sub-pts">1 pt</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer"><p><b>Kruskal or Prim</b> — minimum spanning tree. Houses = vertices, possible cables = edges with weight = cost.</p></div>
+        </div>
+        <div class="subpart">
+          <div class="subpart-header">(e) Maintain a set with O(1) insert and O(1) "is x present?" with cheap memory <span class="sub-pts">1 pt</span></div>
+          <button class="toggle-answer">Show answer</button>
+          <div class="answer"><p><b>Bloom filter</b> if false positives are tolerable; <b>hash table</b> if exact answer needed.</p></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>Built specifically for your professor's exam format and grading style.</p>
+    <p>15 topic cards with embedded animations and diagrams · 4 mock exams · 130+ practice questions with full answer keys.</p>
+  </footer>
+
+</main>
+
+<script>
+// Tab switching
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+    window.scrollTo(0, 0);
+  });
+});
+
+// Toggle individual answer
+document.addEventListener('click', e => {
+  if (e.target.matches('button.toggle-answer')) {
+    const ans = e.target.nextElementSibling;
+    if (ans && ans.classList.contains('answer')) {
+      if (ans.classList.contains('shown')) {
+        ans.classList.remove('shown');
+        e.target.textContent = 'Show answer';
+      } else {
+        ans.classList.add('shown');
+        e.target.textContent = 'Hide answer';
+      }
+    }
+  }
+});
+
+// Toggle all answers in a panel
+function toggleAllAnswers(panelId) {
+  const panel = document.getElementById('panel-' + panelId);
+  if (!panel) return;
+  const answers = panel.querySelectorAll('.answer');
+  const anyHidden = Array.from(answers).some(a => !a.classList.contains('shown'));
+  if (anyHidden) {
+    answers.forEach(a => a.classList.add('shown'));
+    panel.querySelectorAll('button.toggle-answer').forEach(b => b.textContent = 'Hide answer');
+    const btn = panel.querySelector('button.toggle-all');
+    if (btn) btn.textContent = 'Hide all answers';
+  } else {
+    answers.forEach(a => a.classList.remove('shown'));
+    panel.querySelectorAll('button.toggle-answer').forEach(b => b.textContent = 'Show answer');
+    const btn = panel.querySelector('button.toggle-all');
+    if (btn) btn.textContent = 'Reveal all answers';
+  }
+}
+</script>
+
+</body>
+</html>
